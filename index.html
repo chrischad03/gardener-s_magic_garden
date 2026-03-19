@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gardner's Magic Garden 🌈</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- ============ PARTICLE CANVAS (background effects) ============ -->
+    <canvas id="particle-canvas"></canvas>
+
+    <!-- ============ MASCOT (OWL ASSISTANT) ============ -->
+    <div id="mascot" class="mascot">
+        <div class="mascot-character" id="owl-btn" title="Click me for help!">🦉</div>
+        <div class="mascot-bubble" id="mascot-bubble">
+            <span id="mascot-text">Welcome to the Magic Garden!</span>
+        </div>
+        <div class="owl-menu hidden" id="owl-menu">
+            <div class="owl-menu-title">🦉 Ollie the Owl</div>
+            <button class="owl-menu-btn" id="owl-tip" title="Get a helpful tip">💡 Give me a tip</button>
+            <button class="owl-menu-btn" id="owl-encourage" title="Hear encouragement">💪 Encourage me</button>
+            <button class="owl-menu-btn" id="owl-explain" title="Explain this zone">📚 Explain this zone</button>
+            <button class="owl-menu-btn" id="owl-progress" title="How am I doing?">📊 My progress</button>
+            <button class="owl-menu-btn" id="owl-fun-fact" title="Tell me a fun fact">🌍 Fun fact!</button>
+            <button class="owl-menu-btn" id="owl-read" title="Read the question aloud">📢 Read aloud</button>
+        </div>
+    </div>
+
+    <!-- ============ GLOBAL CONTROLS (bottom-right) ============ -->
+    <div class="global-controls">
+        <button id="btn-music" class="ctrl-btn" title="Toggle Background Music">🔊</button>
+        <button id="btn-read" class="ctrl-btn" title="Read Aloud">📢</button>
+    </div>
+
+    <!-- ============ SPLASH / HOME SCREEN ============ -->
+    <div id="screen-home" class="screen active">
+        <div class="home-bg">
+            <div class="floating-clouds">
+                <div class="cloud cloud1">☁️</div>
+                <div class="cloud cloud2">☁️</div>
+                <div class="cloud cloud3">☁️</div>
+            </div>
+            <div class="floating-butterflies">
+                <span class="butterfly bf1">🦋</span>
+                <span class="butterfly bf2">🦋</span>
+                <span class="butterfly bf3">🦋</span>
+            </div>
+            <div class="home-content slide-up">
+                <h1 class="game-title">
+                    <span class="title-icon">🌈</span>
+                    Gardner's Magic Garden
+                    <span class="title-icon">🌈</span>
+                </h1>
+                <p class="subtitle">A Learning Adventure for Little Explorers!</p>
+                <div class="avatar-select">
+                    <p class="pick-text">Pick your explorer!</p>
+                    <div class="avatars">
+                        <button class="avatar-btn selected" data-avatar="🧒">🧒</button>
+                        <button class="avatar-btn" data-avatar="👧">👧</button>
+                        <button class="avatar-btn" data-avatar="👦">👦</button>
+                        <button class="avatar-btn" data-avatar="🧒🏽">🧒🏽</button>
+                        <button class="avatar-btn" data-avatar="👧🏿">👧🏿</button>
+                        <button class="avatar-btn" data-avatar="👦🏾">👦🏾</button>
+                    </div>
+                </div>
+                <div class="name-input-wrap">
+                    <label for="playerName">What's your name?</label>
+                    <input type="text" id="playerName" maxlength="15" placeholder="Type here..." autocomplete="off">
+                </div>
+                <button id="btn-start" class="btn-big pulse">🚀 Let's Go!</button>
+            </div>
+            <div class="home-flowers">🌻🌷🌼🌸🌺🌻🌷🌼🌸🌺</div>
+        </div>
+    </div>
+
+    <!-- ============ MAP SCREEN ============ -->
+    <div id="screen-map" class="screen">
+        <div class="map-header">
+            <div class="player-info">
+                <span id="map-avatar" class="player-avatar">🧒</span>
+                <span id="map-name" class="player-name">Explorer</span>
+            </div>
+            <div class="header-center">
+                <div class="level-badge" id="level-badge">🌱 Seedling</div>
+            </div>
+            <div class="header-right">
+                <div class="stars-display">⭐ <span id="total-stars">0</span>/24</div>
+                <button id="btn-scoreboard" class="ctrl-btn" title="Scoreboard">📊</button>
+                <button id="btn-trophies" class="ctrl-btn" title="Trophy Room">🏆</button>
+            </div>
+        </div>
+        <div id="daily-challenge-banner" class="daily-banner hidden">
+            <span class="daily-icon">🌟</span>
+            <span class="daily-text">Daily Challenge: <strong id="daily-zone-name">Word Pond</strong> — Earn 2× points today!</span>
+        </div>
+        <div class="map-stats-bar">
+            <span class="stat-pill">💎 <span id="map-points">0</span> pts</span>
+            <span class="stat-pill">🔥 Best Streak: <span id="map-best-streak">0</span></span>
+            <span class="stat-pill">🎮 <span id="map-games-played">0</span> games</span>
+        </div>
+        <h2 class="map-title">🗺️ Choose Your Adventure!</h2>
+        <div class="map-grid">
+            <button class="zone-btn" data-zone="linguistic" data-intelligence="Linguistic Intelligence">
+                <div class="zone-icon">📖</div>
+                <div class="zone-name">Word Pond</div>
+                <div class="zone-desc">Letters & Sounds</div>
+                <div class="zone-stars">⭐ <span>0</span>/3</div>
+                <div class="zone-difficulty"></div>
+            </button>
+            <button class="zone-btn" data-zone="logical" data-intelligence="Logical-Mathematical Intelligence">
+                <div class="zone-icon">🔢</div>
+                <div class="zone-name">Number Tree</div>
+                <div class="zone-desc">Counting & Patterns</div>
+                <div class="zone-stars">⭐ <span>0</span>/3</div>
+                <div class="zone-difficulty"></div>
+            </button>
+            <button class="zone-btn" data-zone="spatial" data-intelligence="Spatial Intelligence">
+                <div class="zone-icon">🎨</div>
+                <div class="zone-name">Art Cave</div>
+                <div class="zone-desc">Shapes & Puzzles</div>
+                <div class="zone-stars">⭐ <span>0</span>/3</div>
+                <div class="zone-difficulty"></div>
+            </button>
+            <button class="zone-btn" data-zone="musical" data-intelligence="Musical Intelligence">
+                <div class="zone-icon">🎵</div>
+                <div class="zone-name">Music Meadow</div>
+                <div class="zone-desc">Rhythm & Sounds</div>
+                <div class="zone-stars">⭐ <span>0</span>/3</div>
+                <div class="zone-difficulty"></div>
+            </button>
+            <button class="zone-btn" data-zone="kinesthetic" data-intelligence="Bodily-Kinesthetic Intelligence">
+                <div class="zone-icon">🤸</div>
+                <div class="zone-name">Hopscotch Path</div>
+                <div class="zone-desc">Move & Tap</div>
+                <div class="zone-stars">⭐ <span>0</span>/3</div>
+                <div class="zone-difficulty"></div>
+            </button>
+            <button class="zone-btn" data-zone="interpersonal" data-intelligence="Interpersonal Intelligence">
+                <div class="zone-icon">🤝</div>
+                <div class="zone-name">Friends Circle</div>
+                <div class="zone-desc">Feelings & Friends</div>
+                <div class="zone-stars">⭐ <span>0</span>/3</div>
+                <div class="zone-difficulty"></div>
+            </button>
+            <button class="zone-btn" data-zone="intrapersonal" data-intelligence="Intrapersonal Intelligence">
+                <div class="zone-icon">💭</div>
+                <div class="zone-name">Feelings Garden</div>
+                <div class="zone-desc">About Me</div>
+                <div class="zone-stars">⭐ <span>0</span>/3</div>
+                <div class="zone-difficulty"></div>
+            </button>
+            <button class="zone-btn" data-zone="naturalistic" data-intelligence="Naturalistic Intelligence">
+                <div class="zone-icon">🌿</div>
+                <div class="zone-name">Nature Trail</div>
+                <div class="zone-desc">Animals & Plants</div>
+                <div class="zone-stars">⭐ <span>0</span>/3</div>
+                <div class="zone-difficulty"></div>
+            </button>
+        </div>
+    </div>
+
+    <!-- ============ GAME SCREEN (shared container) ============ -->
+    <div id="screen-game" class="screen">
+        <div class="game-header">
+            <button id="btn-back" class="btn-round">🏠</button>
+            <div class="game-info">
+                <span id="game-zone-name" class="zone-label"></span>
+                <span id="game-intelligence" class="intelligence-label"></span>
+            </div>
+            <div class="game-header-right">
+                <div class="points-display">💎 <span id="game-points">0</span></div>
+                <button id="btn-hint" class="ctrl-btn hint-btn" title="Get a Hint">💡<span id="hint-count">3</span></button>
+                <div class="game-stars-display">⭐ <span id="game-stars">0</span>/3</div>
+            </div>
+        </div>
+        <div id="game-difficulty-bar" class="difficulty-bar">
+            <span class="diff-label" id="diff-label">⭐ Easy</span>
+        </div>
+        <div id="game-area" class="game-area">
+            <!-- Mini-games render here -->
+        </div>
+    </div>
+
+    <!-- ============ SCOREBOARD SCREEN ============ -->
+    <div id="screen-scoreboard" class="screen">
+        <div class="scoreboard-header">
+            <button id="btn-sb-back" class="btn-round">🔙</button>
+            <h2>📊 Scoreboard</h2>
+            <button id="btn-reset" class="ctrl-btn" title="Reset Progress">🗑️</button>
+        </div>
+        <div class="scoreboard-summary" id="sb-summary"></div>
+        <h3 class="sb-section-title">🏅 Zone Stats</h3>
+        <div class="sb-zone-grid" id="sb-zone-grid"></div>
+        <h3 class="sb-section-title">🎖️ Achievements</h3>
+        <div class="achievements-grid" id="achievements-grid"></div>
+    </div>
+
+    <!-- ============ TROPHY ROOM SCREEN ============ -->
+    <div id="screen-trophies" class="screen">
+        <div class="trophy-header">
+            <button id="btn-trophy-back" class="btn-round">🔙</button>
+            <h2>🏆 Trophy Room</h2>
+            <div></div>
+        </div>
+        <div class="trophy-grid" id="trophy-grid"></div>
+        <div id="certificate-section" class="certificate-section hidden">
+            <div class="certificate" id="certificate">
+                <div class="cert-border">
+                    <div class="cert-inner">
+                        <div class="cert-stars">⭐🌟⭐🌟⭐</div>
+                        <h2 class="cert-title">🎓 Certificate of Achievement 🎓</h2>
+                        <p class="cert-subtitle">This certifies that</p>
+                        <h1 class="cert-name" id="cert-name">Explorer</h1>
+                        <p class="cert-body">has mastered all <strong>8 Multiple Intelligences</strong><br>in Gardner's Magic Garden!</p>
+                        <div class="cert-badges">📖🔢🎨🎵🤸🤝💭🌿</div>
+                        <p class="cert-date" id="cert-date"></p>
+                        <div class="cert-seal">🏅</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============ CELEBRATION OVERLAY ============ -->
+    <div id="celebration" class="celebration hidden">
+        <div class="confetti-container" id="confetti-container"></div>
+        <div class="celebration-content">
+            <div class="celebration-emoji">🎉</div>
+            <h2 id="celebration-title">Amazing!</h2>
+            <p id="celebration-msg">You earned a star!</p>
+            <div id="celebration-stars" class="celebration-stars"></div>
+            <div id="celebration-badge" class="celebration-badge hidden"></div>
+            <button id="btn-continue" class="btn-big">Continue ➡️</button>
+        </div>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>
