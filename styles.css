@@ -385,6 +385,28 @@ body {
 .zone-btn[data-zone="intrapersonal"]{ border-color: var(--yellow); }
 .zone-btn[data-zone="naturalistic"] { border-color: var(--green); }
 
+/* New zone button colors */
+.zone-btn[data-zone="colorMixing"]   { border-color: #D946EF; }
+.zone-btn[data-zone="shapeArtist"]   { border-color: #F97316; }
+.zone-btn[data-zone="patternMaker"]  { border-color: #0EA5E9; }
+.zone-btn[data-zone="colorByNumber"] { border-color: #E11D48; }
+.zone-btn[data-zone="rainbowPainter"]{ border-color: #7C3AED; }
+.zone-btn[data-zone="colorMatch"]    { border-color: #0D9488; }
+.zone-btn[data-zone="wordBuilder"]   { border-color: #DC2626; }
+.zone-btn[data-zone="rhymeTime"]     { border-color: #9333EA; }
+.zone-btn[data-zone="pictureWords"]  { border-color: #2563EB; }
+.zone-btn[data-zone="opposites"]     { border-color: #EA580C; }
+.zone-btn[data-zone="counting"]      { border-color: #16A34A; }
+.zone-btn[data-zone="additionFun"]   { border-color: #0891B2; }
+.zone-btn[data-zone="numberOrder"]   { border-color: #7C3AED; }
+.zone-btn[data-zone="numberBonds"]   { border-color: #DB2777; }
+.zone-btn[data-zone="subtraction"]   { border-color: #0369A1; }
+.zone-btn[data-zone="shapeCount"]    { border-color: #B45309; }
+.zone-btn[data-zone="letterMatch"]   { border-color: #4F46E5; }
+.zone-btn[data-zone="missingLetters"]{ border-color: #BE185D; }
+.zone-btn[data-zone="alphabetOrder"] { border-color: #15803D; }
+.zone-btn[data-zone="letterSounds"]  { border-color: #9333EA; }
+
 .zone-icon { font-size: 3rem; margin-bottom: 8px; transition: transform 0.3s; }
 .zone-btn:hover .zone-icon { transform: scale(1.15) rotate(-5deg); }
 .zone-name { font-weight: 700; font-size: 1.1rem; margin-bottom: 3px; }

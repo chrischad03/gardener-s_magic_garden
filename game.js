@@ -28,6 +28,26 @@
             interpersonal: { stars: 0, round: 0 },
             intrapersonal: { stars: 0, round: 0 },
             naturalistic:  { stars: 0, round: 0 },
+            colorMixing:   { stars: 0, round: 0 },
+            shapeArtist:   { stars: 0, round: 0 },
+            patternMaker:  { stars: 0, round: 0 },
+            colorByNumber: { stars: 0, round: 0 },
+            rainbowPainter:{ stars: 0, round: 0 },
+            colorMatch:    { stars: 0, round: 0 },
+            wordBuilder:   { stars: 0, round: 0 },
+            rhymeTime:     { stars: 0, round: 0 },
+            pictureWords:  { stars: 0, round: 0 },
+            opposites:     { stars: 0, round: 0 },
+            counting:      { stars: 0, round: 0 },
+            additionFun:   { stars: 0, round: 0 },
+            numberOrder:   { stars: 0, round: 0 },
+            numberBonds:   { stars: 0, round: 0 },
+            subtraction:   { stars: 0, round: 0 },
+            shapeCount:    { stars: 0, round: 0 },
+            letterMatch:   { stars: 0, round: 0 },
+            missingLetters:{ stars: 0, round: 0 },
+            alphabetOrder: { stars: 0, round: 0 },
+            letterSounds:  { stars: 0, round: 0 },
         },
         zoneStats: {
             linguistic:    { attempts: 0, correct: 0, bestScore: 0, totalScore: 0 },
@@ -38,6 +58,26 @@
             interpersonal: { attempts: 0, correct: 0, bestScore: 0, totalScore: 0 },
             intrapersonal: { attempts: 0, correct: 0, bestScore: 0, totalScore: 0 },
             naturalistic:  { attempts: 0, correct: 0, bestScore: 0, totalScore: 0 },
+            colorMixing:   { attempts: 0, correct: 0, bestScore: 0, totalScore: 0 },
+            shapeArtist:   { attempts: 0, correct: 0, bestScore: 0, totalScore: 0 },
+            patternMaker:  { attempts: 0, correct: 0, bestScore: 0, totalScore: 0 },
+            colorByNumber: { attempts: 0, correct: 0, bestScore: 0, totalScore: 0 },
+            rainbowPainter:{ attempts: 0, correct: 0, bestScore: 0, totalScore: 0 },
+            colorMatch:    { attempts: 0, correct: 0, bestScore: 0, totalScore: 0 },
+            wordBuilder:   { attempts: 0, correct: 0, bestScore: 0, totalScore: 0 },
+            rhymeTime:     { attempts: 0, correct: 0, bestScore: 0, totalScore: 0 },
+            pictureWords:  { attempts: 0, correct: 0, bestScore: 0, totalScore: 0 },
+            opposites:     { attempts: 0, correct: 0, bestScore: 0, totalScore: 0 },
+            counting:      { attempts: 0, correct: 0, bestScore: 0, totalScore: 0 },
+            additionFun:   { attempts: 0, correct: 0, bestScore: 0, totalScore: 0 },
+            numberOrder:   { attempts: 0, correct: 0, bestScore: 0, totalScore: 0 },
+            numberBonds:   { attempts: 0, correct: 0, bestScore: 0, totalScore: 0 },
+            subtraction:   { attempts: 0, correct: 0, bestScore: 0, totalScore: 0 },
+            shapeCount:    { attempts: 0, correct: 0, bestScore: 0, totalScore: 0 },
+            letterMatch:   { attempts: 0, correct: 0, bestScore: 0, totalScore: 0 },
+            missingLetters:{ attempts: 0, correct: 0, bestScore: 0, totalScore: 0 },
+            alphabetOrder: { attempts: 0, correct: 0, bestScore: 0, totalScore: 0 },
+            letterSounds:  { attempts: 0, correct: 0, bestScore: 0, totalScore: 0 },
         },
         achievements: [],
         dailyChallengeDate: null,
@@ -64,8 +104,18 @@
                 Object.keys(state).forEach((key) => {
                     if (saved[key] !== undefined) state[key] = saved[key];
                 });
-                // Ensure zoneStats exist for each zone
-                Object.keys(state.zones).forEach((z) => {
+                // Ensure all zones and zoneStats exist (handles old saves missing new zones)
+                const defaultZones = {
+                    linguistic:true,logical:true,spatial:true,musical:true,kinesthetic:true,
+                    interpersonal:true,intrapersonal:true,naturalistic:true,colorMixing:true,
+                    shapeArtist:true,patternMaker:true,colorByNumber:true,rainbowPainter:true,
+                    colorMatch:true,wordBuilder:true,rhymeTime:true,pictureWords:true,
+                    opposites:true,counting:true,additionFun:true,numberOrder:true,
+                    numberBonds:true,subtraction:true,shapeCount:true,letterMatch:true,
+                    missingLetters:true,alphabetOrder:true,letterSounds:true
+                };
+                Object.keys(defaultZones).forEach((z) => {
+                    if (!state.zones[z]) state.zones[z] = { stars: 0, round: 0 };
                     if (!state.zoneStats[z]) state.zoneStats[z] = { attempts: 0, correct: 0, bestScore: 0, totalScore: 0 };
                 });
                 if (!Array.isArray(state.achievements)) state.achievements = [];
@@ -259,6 +309,26 @@
         interpersonal: ["Think about how YOU would feel.", "Put yourself in their shoes!", "Faces can tell us feelings.", "Have you ever felt the same way?", "Good friends notice how others feel."],
         intrapersonal: ["There's no wrong answer here!", "Be honest with yourself.", "Every feeling is okay!", "Take a deep breath first.", "It's good to know how you feel."],
         naturalistic:  ["Think about where each animal lives.", "Does it swim or walk?", "Group similar things together.", "Nature has families too!", "Think about what they eat."],
+        colorMixing:   ["Red and blue make purple!", "Yellow and blue make green!", "Red and yellow make orange!", "Think about mixing paint!", "Primary colors mix to make new ones!"],
+        shapeArtist:   ["Count the sides of the shape!", "A circle has no corners.", "A triangle has 3 sides.", "Squares have 4 equal sides.", "Look at the shape carefully!"],
+        patternMaker:  ["What comes next in the pattern?", "Look for what repeats!", "Say the pattern out loud.", "Cover the end and guess!", "Patterns follow rules!"],
+        colorByNumber: ["Match each number to its color.", "Read the number first, then find the color!", "Take your time with each one.", "Numbers tell you which color to use!", "Look at the color key!"],
+        rainbowPainter:["ROY G BIV = Rainbow order!", "Red, orange, yellow, green, blue, indigo, violet!", "Look at a real rainbow for help!", "Colors of the rainbow always go in order!", "Think about what you see in the sky!"],
+        colorMatch:    ["Say the color name out loud!", "Look carefully at the shade.", "Is it warm or cool colored?", "Compare similar colors carefully.", "Trust your eyes!"],
+        wordBuilder:   ["Sound out each letter!", "What word could these letters make?", "Try different combinations!", "Look for common letter pairs.", "Think of words you know!"],
+        rhymeTime:     ["Rhyming words sound the same at the end!", "Cat, hat, bat — they all rhyme!", "Say the words out loud!", "Listen to the ending sound.", "Does it sound like a song?"],
+        pictureWords:  ["Look at the picture carefully!", "Sound out the word.", "What do you see in the picture?", "Match what you see to what you read!", "Pictures tell us what words mean!"],
+        opposites:     ["Opposites are totally different!", "Hot and cold are opposites!", "Big and small are opposites!", "Think of the most different thing.", "Up goes with down!"],
+        counting:      ["Point to each one as you count!", "Count slowly and carefully.", "Don't skip any!", "Start from the left side.", "Use your finger to keep track!"],
+        additionFun:   ["Addition means putting together!", "Count all of them together!", "Use your fingers to help!", "Start with the bigger number.", "Adding means more!"],
+        numberOrder:   ["Start with the smallest number.", "Count up: 1, 2, 3...", "Which number comes first?", "Think about a number line!", "Smaller numbers go first!"],
+        numberBonds:   ["What plus what makes 10?", "If you have 3, you need 7 more!", "Use your fingers — hold up 10!", "Count up from the number to 10.", "Number bonds are best friends!"],
+        subtraction:   ["Subtraction means taking away!", "Start with the big number.", "Count backwards!", "Use your fingers to help.", "Minus means less!"],
+        shapeCount:    ["Look carefully at each shape!", "Count one type at a time.", "Don't count the same one twice!", "Point to each shape as you count.", "Take your time!"],
+        letterMatch:   ["Big A goes with little a!", "The shapes look similar!", "Say the letter out loud.", "Some letters look very different big and small!", "Think about the alphabet song!"],
+        missingLetters:["Say the word out loud!", "What sound is missing?", "Think about how the word sounds.", "Sound out each letter.", "The missing letter makes a sound!"],
+        alphabetOrder: ["Sing the alphabet song!", "A, B, C, D, E, F, G...", "Which letter comes first?", "Think about the ABC song order.", "Start from the beginning!"],
+        letterSounds:  ["Every letter makes a special sound!", "A says 'ah', B says 'buh'.", "Say the sound out loud!", "Think of a word that starts with that letter.", "Listen carefully to the sound!"],
     };
 
     const encouragements = [
@@ -283,6 +353,26 @@
         interpersonal: "Welcome to Friends Circle! 🤝 Here we learn about feelings. When something happens to a friend, how do they feel? Empathy is a superpower!",
         intrapersonal: "This is Feelings Garden! 💭 It's all about YOU. How are you feeling today? Every feeling is important and valid!",
         naturalistic:  "Welcome to Nature Trail! 🌿 We sort animals and plants into groups. Some live in water, some on land — can you sort them?",
+        colorMixing:   "Welcome to Color Lab! 🧪 Here we mix colors together to see what new colors they make. Red + Blue = ? Let's find out!",
+        shapeArtist:   "This is Shape Studio! ✏️ We learn about shapes — how many sides they have and what they look like. Shapes are everywhere!",
+        patternMaker:  "Welcome to Pattern Party! 🔲 Patterns are things that repeat. Can you figure out what comes next in the pattern?",
+        colorByNumber: "This is Paint by Numbers! 🖌️ Each number has a special color. Match the numbers to colors to complete the picture!",
+        rainbowPainter:"Welcome to Rainbow Paint! 🌈 Do you know the colors of the rainbow? Let's see if you can put them in the right order!",
+        colorMatch:    "This is Color Spotter! 👁️ We look at colors and match them to their names. How many color names do you know?",
+        wordBuilder:   "Welcome to Word Builder! 🔤 Letters are all jumbled up! Can you put them in the right order to spell the word?",
+        rhymeTime:     "This is Rhyme Time! 🎤 Rhyming words sound the same at the end. Cat rhymes with hat! Can you find the rhymes?",
+        pictureWords:  "Welcome to Picture Words! 📸 Look at the picture and find the word that matches. Pictures help us learn new words!",
+        opposites:     "This is Opposite Land! ↔️ Everything here is backwards! Hot and cold, big and small — can you find the opposites?",
+        counting:      "Welcome to Counting Garden! 🌻 Count the objects carefully and pick the right number. 1, 2, 3... how many do you see?",
+        additionFun:   "This is Addition Tree! ➕ We put numbers together here. If you have 2 apples and get 3 more, how many do you have?",
+        numberOrder:   "Welcome to Number Path! 📏 Numbers have a special order. Can you put them from smallest to biggest?",
+        numberBonds:   "This is Number Buddies! 🤝 Some numbers are best friends because they add up to 10. Can you find the pairs?",
+        subtraction:   "Welcome to Subtraction Sea! 🐠 Taking away is called subtraction. If you have 5 fish and 2 swim away, how many are left?",
+        shapeCount:    "This is Shape Finder! 🔍 Look at the shapes and count how many of each type you see. Be a shape detective!",
+        letterMatch:   "Welcome to ABC Match! 🔡 Every letter has a big version (uppercase) and a small version (lowercase). Can you match them?",
+        missingLetters:"This is Letter Gaps! ✍️ Some letters are missing from words. Can you figure out which letter goes in the gap?",
+        alphabetOrder: "Welcome to ABC Trail! 🅰️ The alphabet has a special order. Can you put the letters in the right place?",
+        letterSounds:  "This is Sound Garden! 🔊 Every letter makes a special sound. A says 'ah', B says 'buh' — let's match letters to sounds!",
     };
 
     const funFacts = [
@@ -361,10 +451,10 @@
             let msg;
             if (stars === 0) {
                 msg = `You haven't started yet, ${state.playerName}! Pick any zone to begin! 🚀`;
-            } else if (stars >= 24) {
+            } else if (stars >= 84) {
                 msg = `WOW, ${state.playerName}! All ${stars} stars, ${pts} points, ${games} games played! You're a true Garden Master! 👑`;
             } else {
-                const remaining = 24 - stars;
+                const remaining = 84 - stars;
                 msg = `Great job, ${state.playerName}! You have ${stars} stars and ${pts} points! Only ${remaining} more stars to go! ⭐`;
             }
             showMascot(msg, 6000);
@@ -603,10 +693,10 @@
         const t = state.totalStars;
         const badge = $("#level-badge");
         if (!badge) return;
-        if (t >= 24)      badge.textContent = "🏆 Garden Master";
-        else if (t >= 18) badge.textContent = "🌳 Mighty Oak";
-        else if (t >= 12) badge.textContent = "🌻 Blooming Flower";
-        else if (t >= 6)  badge.textContent = "🌱 Growing Sprout";
+        if (t >= 84)      badge.textContent = "🏆 Garden Master";
+        else if (t >= 60) badge.textContent = "🌳 Mighty Oak";
+        else if (t >= 40) badge.textContent = "🌻 Blooming Flower";
+        else if (t >= 20) badge.textContent = "🌱 Growing Sprout";
         else              badge.textContent = "🌱 Seedling";
     }
 
@@ -689,6 +779,7 @@
         setupDailyChallenge();
         $$(".zone-btn").forEach((btn) => {
             const z = btn.dataset.zone;
+            if (!state.zones[z]) state.zones[z] = { stars: 0, round: 0 };
             const stars = state.zones[z].stars;
             btn.querySelector(".zone-stars span").textContent = stars;
             btn.classList.toggle("completed-zone", stars >= 3);
@@ -703,8 +794,8 @@
         hideMascot();
         setTimeout(() => {
             mascotEl.classList.remove("hidden"); // always show owl on map
-            if (state.totalStars >= 24) showMascot("You've mastered everything! Check the Trophy Room! 🏆", 5000);
-            else if (state.totalStars >= 12) showMascot("You're doing amazing! Keep exploring! 🌟", 4000);
+            if (state.totalStars >= 84) showMascot("You've mastered everything! Check the Trophy Room! 🏆", 5000);
+            else if (state.totalStars >= 40) showMascot("You're doing amazing! Keep exploring! 🌟", 4000);
             else if (state.totalStars === 0) showMascot("Pick any zone to start your adventure! Click me if you need help! 🦉", 5000);
             else {
                 // Suggest a zone they haven't tried or haven't finished
@@ -745,6 +836,26 @@
         { zone: "interpersonal", icon: "🤝", name: "Empathy Expert",    desc: "Understood all feelings" },
         { zone: "intrapersonal", icon: "💭", name: "Self-Reflector",     desc: "Explored your inner world" },
         { zone: "naturalistic",  icon: "🌿", name: "Nature Guide",      desc: "Sorted all of nature" },
+        { zone: "colorMixing",   icon: "🧪", name: "Color Scientist",   desc: "Mixed all the colors" },
+        { zone: "shapeArtist",   icon: "✏️", name: "Shape Artist",      desc: "Mastered all shapes" },
+        { zone: "patternMaker",  icon: "🔲", name: "Pattern Designer",  desc: "Completed all patterns" },
+        { zone: "colorByNumber", icon: "🖌️", name: "Painter Pro",       desc: "Painted by numbers perfectly" },
+        { zone: "rainbowPainter",icon: "🌈", name: "Rainbow Master",    desc: "Knows all rainbow colors" },
+        { zone: "colorMatch",    icon: "👁️", name: "Color Expert",      desc: "Matched every color name" },
+        { zone: "wordBuilder",   icon: "🔤", name: "Word Architect",    desc: "Built all the words" },
+        { zone: "rhymeTime",     icon: "🎤", name: "Rhyme King",        desc: "Found all the rhymes" },
+        { zone: "pictureWords",  icon: "📸", name: "Vocabulary Star",   desc: "Matched all picture words" },
+        { zone: "opposites",     icon: "↔️", name: "Opposite Champ",    desc: "Found every opposite" },
+        { zone: "counting",      icon: "🌻", name: "Counting Star",     desc: "Counted everything right" },
+        { zone: "additionFun",   icon: "➕", name: "Addition Ace",      desc: "Added all numbers correctly" },
+        { zone: "numberOrder",   icon: "📏", name: "Number Ranger",     desc: "Ordered all numbers" },
+        { zone: "numberBonds",   icon: "🤝", name: "Bond Master",       desc: "Found all number bonds" },
+        { zone: "subtraction",   icon: "➖", name: "Subtraction Hero",  desc: "Subtracted like a pro" },
+        { zone: "shapeCount",    icon: "🔍", name: "Shape Detective",   desc: "Counted all shapes" },
+        { zone: "letterMatch",   icon: "🔡", name: "Letter Linker",     desc: "Matched all letter pairs" },
+        { zone: "missingLetters",icon: "✍️", name: "Spelling Wizard",   desc: "Filled every letter gap" },
+        { zone: "alphabetOrder", icon: "🅰️", name: "ABC Champion",     desc: "Ordered the whole alphabet" },
+        { zone: "letterSounds",  icon: "🔊", name: "Phonics Pro",       desc: "Matched all letter sounds" },
     ];
 
     function openTrophyRoom() {
@@ -766,7 +877,7 @@
         // Certificate
         const certSec = $("#certificate-section");
         if (certSec) {
-            if (state.totalStars >= 24) {
+            if (state.totalStars >= 84) {
                 certSec.classList.remove("hidden");
                 if ($("#cert-name")) $("#cert-name").textContent = state.playerName;
                 if ($("#cert-date")) $("#cert-date").textContent = new Date().toLocaleDateString();
@@ -941,7 +1052,7 @@
     const ACHIEVEMENTS = [
         { id: "first_star",   icon: "⭐",  name: "First Star",       desc: "Earn your first star",           check: () => state.totalStars >= 1 },
         { id: "five_stars",   icon: "🌟",  name: "Star Collector",   desc: "Earn 5 stars total",             check: () => state.totalStars >= 5 },
-        { id: "all_stars",    icon: "👑",  name: "Garden Royalty",   desc: "Earn all 24 stars",              check: () => state.totalStars >= 24 },
+        { id: "all_stars",    icon: "👑",  name: "Garden Royalty",   desc: "Earn all 84 stars",              check: () => state.totalStars >= 84 },
         { id: "streak_3",     icon: "🔥",  name: "On Fire!",         desc: "Get a 3-answer streak",          check: () => state.bestStreak >= 3 },
         { id: "streak_5",     icon: "⚡",  name: "Unstoppable",      desc: "Get a 5-answer streak",          check: () => state.bestStreak >= 5 },
         { id: "streak_10",    icon: "💫",  name: "Legendary Streak", desc: "Get a 10-answer streak",         check: () => state.bestStreak >= 10 },
@@ -979,6 +1090,26 @@
         interpersonal: { icon: "🤝", name: "Friendship Field", color: "#10B981" },
         intrapersonal: { icon: "💭", name: "Reflection River", color: "#6366F1" },
         naturalistic:  { icon: "🌿", name: "Nature Trail", color: "#059669" },
+        colorMixing:   { icon: "🧪", name: "Color Lab", color: "#D946EF" },
+        shapeArtist:   { icon: "✏️", name: "Shape Studio", color: "#F97316" },
+        patternMaker:  { icon: "🔲", name: "Pattern Party", color: "#0EA5E9" },
+        colorByNumber: { icon: "🖌️", name: "Paint by Numbers", color: "#E11D48" },
+        rainbowPainter:{ icon: "🌈", name: "Rainbow Paint", color: "#7C3AED" },
+        colorMatch:    { icon: "👁️", name: "Color Spotter", color: "#0D9488" },
+        wordBuilder:   { icon: "🔤", name: "Word Builder", color: "#DC2626" },
+        rhymeTime:     { icon: "🎤", name: "Rhyme Time", color: "#9333EA" },
+        pictureWords:  { icon: "📸", name: "Picture Words", color: "#2563EB" },
+        opposites:     { icon: "↔️", name: "Opposite Land", color: "#EA580C" },
+        counting:      { icon: "🌻", name: "Counting Garden", color: "#16A34A" },
+        additionFun:   { icon: "➕", name: "Addition Tree", color: "#0891B2" },
+        numberOrder:   { icon: "📏", name: "Number Path", color: "#7C3AED" },
+        numberBonds:   { icon: "🤝", name: "Number Buddies", color: "#DB2777" },
+        subtraction:   { icon: "➖", name: "Subtraction Sea", color: "#0369A1" },
+        shapeCount:    { icon: "🔍", name: "Shape Finder", color: "#B45309" },
+        letterMatch:   { icon: "🔡", name: "ABC Match", color: "#4F46E5" },
+        missingLetters:{ icon: "✍️", name: "Letter Gaps", color: "#BE185D" },
+        alphabetOrder: { icon: "🅰️", name: "ABC Trail", color: "#15803D" },
+        letterSounds:  { icon: "🔊", name: "Sound Garden", color: "#9333EA" },
     };
 
     function openScoreboard() {
@@ -993,7 +1124,7 @@
         if (summary) {
             summary.innerHTML = `
                 <div class="sb-stat-card"><span class="sb-stat-value purple">${state.totalPoints}</span><span class="sb-stat-label">Total Points</span></div>
-                <div class="sb-stat-card"><span class="sb-stat-value orange">${state.totalStars}/24</span><span class="sb-stat-label">Stars Earned</span></div>
+                <div class="sb-stat-card"><span class="sb-stat-value orange">${state.totalStars}/84</span><span class="sb-stat-label">Stars Earned</span></div>
                 <div class="sb-stat-card"><span class="sb-stat-value green">${totalAcc}%</span><span class="sb-stat-label">Accuracy</span></div>
                 <div class="sb-stat-card"><span class="sb-stat-value pink">${state.bestStreak}</span><span class="sb-stat-label">Best Streak</span></div>
                 <div class="sb-stat-card"><span class="sb-stat-value blue">${state.gamesPlayed}</span><span class="sb-stat-label">Games Played</span></div>
@@ -1171,6 +1302,26 @@
             case "interpersonal": gameInterpersonal(area); break;
             case "intrapersonal": gameIntrapersonal(area); break;
             case "naturalistic":  gameNaturalistic(area); break;
+            case "colorMixing":   gameColorMixing(area); break;
+            case "shapeArtist":   gameShapeArtist(area); break;
+            case "patternMaker":  gamePatternMaker(area); break;
+            case "colorByNumber": gameColorByNumber(area); break;
+            case "rainbowPainter":gameRainbowPainter(area); break;
+            case "colorMatch":    gameColorMatch(area); break;
+            case "wordBuilder":   gameWordBuilder(area); break;
+            case "rhymeTime":     gameRhymeTime(area); break;
+            case "pictureWords":  gamePictureWords(area); break;
+            case "opposites":     gameOpposites(area); break;
+            case "counting":      gameCounting(area); break;
+            case "additionFun":   gameAdditionFun(area); break;
+            case "numberOrder":   gameNumberOrder(area); break;
+            case "numberBonds":   gameNumberBonds(area); break;
+            case "subtraction":   gameSubtraction(area); break;
+            case "shapeCount":    gameShapeCount(area); break;
+            case "letterMatch":   gameLetterMatch(area); break;
+            case "missingLetters":gameMissingLetters(area); break;
+            case "alphabetOrder": gameAlphabetOrder(area); break;
+            case "letterSounds":  gameLetterSounds(area); break;
         }
     }
 
@@ -2077,6 +2228,1114 @@
                 owlReactWrong();
                 tray.querySelectorAll(".sort-item").forEach((s) => s.classList.remove("selected-item"));
             }
+        }
+    }
+
+    /* ================================================================
+       9. COLOR MIXING – Learn what colors mix to make
+       ================================================================ */
+    function gameColorMixing(area) {
+        const diff = getDifficulty("colorMixing");
+        const allItems = [
+            { mix: "🔴 Red + 🔵 Blue", answer: "Purple", options: ["Purple", "Green", "Orange", "Brown"] },
+            { mix: "🔴 Red + 🟡 Yellow", answer: "Orange", options: ["Orange", "Purple", "Green", "Pink"] },
+            { mix: "🔵 Blue + 🟡 Yellow", answer: "Green", options: ["Green", "Purple", "Orange", "Brown"] },
+            { mix: "🔴 Red + ⚪ White", answer: "Pink", options: ["Pink", "Purple", "Orange", "Gray"] },
+            { mix: "⚫ Black + ⚪ White", answer: "Gray", options: ["Gray", "Brown", "Purple", "Silver"] },
+            { mix: "🔵 Blue + ⚪ White", answer: "Light Blue", options: ["Light Blue", "Purple", "Green", "Gray"] },
+            { mix: "🔴 Red + 🟢 Green", answer: "Brown", options: ["Brown", "Purple", "Orange", "Gray"] },
+            { mix: "🟡 Yellow + ⚪ White", answer: "Light Yellow", options: ["Light Yellow", "Orange", "Green", "Cream"] },
+        ];
+        const numRounds = diff === "hard" ? 7 : diff === "medium" ? 6 : 5;
+        const rounds = shuffle(allItems).slice(0, numRounds);
+        let idx = 0, score = 0;
+
+        function showRound() {
+            const r = rounds[idx];
+            area.innerHTML = `
+                <div class="mg-progress"><div class="mg-progress-fill" style="width:${(idx/rounds.length)*100}%"></div></div>
+                ${state.streak >= 3 ? `<div class="streak-display on-fire">🔥 Streak: ${state.streak}</div>` : state.streak >= 2 ? `<div class="streak-display">⚡ Streak: ${state.streak}</div>` : ""}
+                <p class="mg-prompt">What color do you get when you mix:</p>
+                <div class="mg-big-display" style="font-size:2.5rem">${r.mix}</div>
+                <div class="mg-options" id="cm-opts"></div>
+                <div class="mg-feedback" id="cm-fb"></div>
+            `;
+            markQuestionStart();
+            const optsEl = area.querySelector("#cm-opts");
+            shuffle(r.options).forEach(opt => {
+                const btn = document.createElement("button");
+                btn.className = "mg-option-btn";
+                btn.textContent = opt;
+                btn.addEventListener("click", () => handleAns(btn, opt, r.answer));
+                optsEl.appendChild(btn);
+            });
+            currentHintCallback = () => {
+                optsEl.querySelectorAll(".mg-option-btn").forEach(b => { if (b.textContent === r.answer) b.classList.add("hint-glow"); });
+                showMascot(pickRandom(mascotTips.colorMixing), 3000);
+            };
+        }
+
+        function handleAns(btn, chosen, correct) {
+            area.querySelectorAll(".mg-option-btn").forEach(b => b.disabled = true);
+            const fb = area.querySelector("#cm-fb");
+            const isCorrect = chosen === correct;
+            recordAnswer("colorMixing", isCorrect);
+            if (isCorrect) {
+                btn.classList.add("correct"); fb.textContent = "✅ That's the color!"; fb.className = "mg-feedback good";
+                score++; addStreak(); addPoints("colorMixing", true); playCorrect(); owlReactCorrect();
+                spawnParticles(btn.getBoundingClientRect().left+50, btn.getBoundingClientRect().top+20, 12, ["#D946EF","#F0ABFC"]);
+            } else {
+                btn.classList.add("wrong"); area.querySelectorAll(".mg-option-btn").forEach(b => { if(b.textContent===correct) b.classList.add("correct"); });
+                fb.textContent = `❌ It's ${correct}!`; fb.className = "mg-feedback bad"; resetStreak(); playWrong(); owlReactWrong();
+            }
+            setTimeout(() => { idx++; if (idx < rounds.length) showRound(); else finishGame_generic("colorMixing", score, rounds.length, diff, area, gameColorMixing); }, 1200);
+        }
+        showRound();
+    }
+
+    /* ================================================================
+       10. SHAPE ARTIST – Identify shapes by properties
+       ================================================================ */
+    function gameShapeArtist(area) {
+        const diff = getDifficulty("shapeArtist");
+        const allItems = [
+            { shape: "⬜", q: "How many sides does a SQUARE have?", answer: "4", options: ["3","4","5","6"] },
+            { shape: "🔺", q: "How many sides does a TRIANGLE have?", answer: "3", options: ["2","3","4","5"] },
+            { shape: "⬟", q: "How many sides does a PENTAGON have?", answer: "5", options: ["4","5","6","7"] },
+            { shape: "⬡", q: "How many sides does a HEXAGON have?", answer: "6", options: ["4","5","6","8"] },
+            { shape: "⭕", q: "How many corners does a CIRCLE have?", answer: "0", options: ["0","1","2","4"] },
+            { shape: "💎", q: "How many sides does a DIAMOND have?", answer: "4", options: ["3","4","5","6"] },
+            { shape: "⭐", q: "How many points does a STAR have?", answer: "5", options: ["4","5","6","8"] },
+            { shape: "🔷", q: "What shape is this called?", answer: "Diamond", options: ["Square","Diamond","Triangle","Circle"] },
+            { shape: "🟡", q: "What shape is this?", answer: "Circle", options: ["Oval","Circle","Square","Triangle"] },
+            { shape: "📐", q: "What shape has 3 sides and 3 corners?", answer: "Triangle", options: ["Square","Circle","Triangle","Rectangle"] },
+        ];
+        const numRounds = diff === "hard" ? 7 : diff === "medium" ? 6 : 5;
+        const rounds = shuffle(allItems).slice(0, numRounds);
+        let idx = 0, score = 0;
+
+        function showRound() {
+            const r = rounds[idx];
+            area.innerHTML = `
+                <div class="mg-progress"><div class="mg-progress-fill" style="width:${(idx/rounds.length)*100}%"></div></div>
+                <div class="mg-big-display">${r.shape}</div>
+                <p class="mg-prompt">${sanitize(r.q)}</p>
+                <div class="mg-options" id="sa-opts"></div>
+                <div class="mg-feedback" id="sa-fb"></div>
+            `;
+            markQuestionStart();
+            const optsEl = area.querySelector("#sa-opts");
+            shuffle(r.options).forEach(opt => {
+                const btn = document.createElement("button"); btn.className = "mg-option-btn"; btn.textContent = opt;
+                btn.addEventListener("click", () => handleAns(btn, opt, r.answer)); optsEl.appendChild(btn);
+            });
+            currentHintCallback = () => { optsEl.querySelectorAll(".mg-option-btn").forEach(b => { if(b.textContent===r.answer) b.classList.add("hint-glow"); }); showMascot(pickRandom(mascotTips.shapeArtist), 3000); };
+        }
+
+        function handleAns(btn, chosen, correct) {
+            area.querySelectorAll(".mg-option-btn").forEach(b => b.disabled = true);
+            const fb = area.querySelector("#sa-fb"); const isCorrect = chosen === correct;
+            recordAnswer("shapeArtist", isCorrect);
+            if (isCorrect) { btn.classList.add("correct"); fb.textContent = "✅ You know your shapes!"; fb.className = "mg-feedback good"; score++; addStreak(); addPoints("shapeArtist", true); playCorrect(); owlReactCorrect(); }
+            else { btn.classList.add("wrong"); area.querySelectorAll(".mg-option-btn").forEach(b => { if(b.textContent===correct) b.classList.add("correct"); }); fb.textContent = `❌ It's ${correct}!`; fb.className = "mg-feedback bad"; resetStreak(); playWrong(); owlReactWrong(); }
+            setTimeout(() => { idx++; if (idx < rounds.length) showRound(); else finishGame_generic("shapeArtist", score, rounds.length, diff, area, gameShapeArtist); }, 1200);
+        }
+        showRound();
+    }
+
+    /* ================================================================
+       11. PATTERN MAKER – Complete visual patterns
+       ================================================================ */
+    function gamePatternMaker(area) {
+        const diff = getDifficulty("patternMaker");
+        const allItems = [
+            { seq: ["🔴","🔵","🔴","🔵","🔴"], answer: "🔵", options: ["🔴","🔵","🟢","🟡"] },
+            { seq: ["⭐","🌙","⭐","🌙","⭐"], answer: "🌙", options: ["⭐","🌙","☀️","🌍"] },
+            { seq: ["🐶","🐱","🐶","🐱","🐶"], answer: "🐱", options: ["🐶","🐱","🐰","🐸"] },
+            { seq: ["🍎","🍎","🍌","🍎","🍎"], answer: "🍌", options: ["🍎","🍌","🍇","🍊"] },
+            { seq: ["▲","■","●","▲","■"], answer: "●", options: ["▲","■","●","◆"] },
+            { seq: ["🌸","🌸","🌼","🌸","🌸"], answer: "🌼", options: ["🌸","🌼","🌹","🌻"] },
+            { seq: ["😊","😢","😊","😢","😊"], answer: "😢", options: ["😊","😢","😠","😴"] },
+            { seq: ["🎈","🎈","🎁","🎈","🎈"], answer: "🎁", options: ["🎈","🎁","🎉","🎊"] },
+        ];
+        const numRounds = diff === "hard" ? 7 : diff === "medium" ? 6 : 5;
+        const rounds = shuffle(allItems).slice(0, numRounds);
+        let idx = 0, score = 0;
+
+        function showRound() {
+            const r = rounds[idx];
+            area.innerHTML = `
+                <div class="mg-progress"><div class="mg-progress-fill" style="width:${(idx/rounds.length)*100}%"></div></div>
+                <p class="mg-prompt">What comes next in the pattern?</p>
+                <div class="mg-big-display" style="font-size:2.5rem">${r.seq.join("  ")}  <span style="color:#C084FC;">?</span></div>
+                <div class="mg-options" id="pm-opts"></div>
+                <div class="mg-feedback" id="pm-fb"></div>
+            `;
+            markQuestionStart();
+            const optsEl = area.querySelector("#pm-opts");
+            shuffle(r.options).forEach(opt => {
+                const btn = document.createElement("button"); btn.className = "mg-option-btn"; btn.textContent = opt; btn.style.fontSize = "2rem";
+                btn.addEventListener("click", () => handleAns(btn, opt, r.answer)); optsEl.appendChild(btn);
+            });
+            currentHintCallback = () => { optsEl.querySelectorAll(".mg-option-btn").forEach(b => { if(b.textContent===r.answer) b.classList.add("hint-glow"); }); showMascot(pickRandom(mascotTips.patternMaker), 3000); };
+        }
+
+        function handleAns(btn, chosen, correct) {
+            area.querySelectorAll(".mg-option-btn").forEach(b => b.disabled = true);
+            const fb = area.querySelector("#pm-fb"); const isCorrect = chosen === correct;
+            recordAnswer("patternMaker", isCorrect);
+            if (isCorrect) { btn.classList.add("correct"); fb.textContent = "✅ Pattern complete!"; fb.className = "mg-feedback good"; score++; addStreak(); addPoints("patternMaker", true); playCorrect(); owlReactCorrect(); }
+            else { btn.classList.add("wrong"); area.querySelectorAll(".mg-option-btn").forEach(b => { if(b.textContent===correct) b.classList.add("correct"); }); fb.textContent = `❌ It was ${correct}!`; fb.className = "mg-feedback bad"; resetStreak(); playWrong(); owlReactWrong(); }
+            setTimeout(() => { idx++; if (idx < rounds.length) showRound(); else finishGame_generic("patternMaker", score, rounds.length, diff, area, gamePatternMaker); }, 1200);
+        }
+        showRound();
+    }
+
+    /* ================================================================
+       12. COLOR BY NUMBER – Match numbers to colors
+       ================================================================ */
+    function gameColorByNumber(area) {
+        const diff = getDifficulty("colorByNumber");
+        const colorKey = [
+            { num: 1, color: "Red", bg: "#EF4444" },
+            { num: 2, color: "Blue", bg: "#3B82F6" },
+            { num: 3, color: "Green", bg: "#22C55E" },
+            { num: 4, color: "Yellow", bg: "#EAB308" },
+            { num: 5, color: "Purple", bg: "#A855F7" },
+            { num: 6, color: "Orange", bg: "#F97316" },
+        ];
+        const numRounds = diff === "hard" ? 7 : diff === "medium" ? 6 : 5;
+        let idx = 0, score = 0;
+        const rounds = [];
+        for (let i = 0; i < numRounds; i++) {
+            const item = colorKey[i % colorKey.length];
+            const wrong = shuffle(colorKey.filter(c => c.color !== item.color)).slice(0, 3);
+            rounds.push({ num: item.num, answer: item.color, bg: item.bg, options: shuffle([item.color, ...wrong.map(w => w.color)]) });
+        }
+
+        function showRound() {
+            const r = rounds[idx];
+            area.innerHTML = `
+                <div class="mg-progress"><div class="mg-progress-fill" style="width:${(idx/rounds.length)*100}%"></div></div>
+                <p class="mg-prompt">In our color key, what color is number <strong>${r.num}</strong>?</p>
+                <div class="color-key-display" style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:15px 0">
+                    ${colorKey.map(c => `<div style="background:${c.bg};color:white;padding:8px 16px;border-radius:12px;font-weight:700;font-size:1.1rem">${c.num} = ${c.color}</div>`).join("")}
+                </div>
+                <div class="mg-options" id="cbn-opts"></div>
+                <div class="mg-feedback" id="cbn-fb"></div>
+            `;
+            markQuestionStart();
+            const optsEl = area.querySelector("#cbn-opts");
+            r.options.forEach(opt => {
+                const btn = document.createElement("button"); btn.className = "mg-option-btn"; btn.textContent = opt;
+                btn.addEventListener("click", () => handleAns(btn, opt, r.answer)); optsEl.appendChild(btn);
+            });
+            currentHintCallback = () => { showMascot(`Look at the key — number ${r.num} is ${r.answer}! 🎨`, 3000); };
+        }
+
+        function handleAns(btn, chosen, correct) {
+            area.querySelectorAll(".mg-option-btn").forEach(b => b.disabled = true);
+            const fb = area.querySelector("#cbn-fb"); const isCorrect = chosen === correct;
+            recordAnswer("colorByNumber", isCorrect);
+            if (isCorrect) { btn.classList.add("correct"); fb.textContent = "✅ Perfect coloring!"; fb.className = "mg-feedback good"; score++; addStreak(); addPoints("colorByNumber", true); playCorrect(); owlReactCorrect(); }
+            else { btn.classList.add("wrong"); area.querySelectorAll(".mg-option-btn").forEach(b => { if(b.textContent===correct) b.classList.add("correct"); }); fb.textContent = `❌ It's ${correct}!`; fb.className = "mg-feedback bad"; resetStreak(); playWrong(); owlReactWrong(); }
+            setTimeout(() => { idx++; if (idx < rounds.length) showRound(); else finishGame_generic("colorByNumber", score, rounds.length, diff, area, gameColorByNumber); }, 1200);
+        }
+        showRound();
+    }
+
+    /* ================================================================
+       13. RAINBOW PAINTER – Order the rainbow colors
+       ================================================================ */
+    function gameRainbowPainter(area) {
+        const diff = getDifficulty("rainbowPainter");
+        const rainbow = ["Red","Orange","Yellow","Green","Blue","Indigo","Violet"];
+        const rainbowColors = {"Red":"#EF4444","Orange":"#F97316","Yellow":"#EAB308","Green":"#22C55E","Blue":"#3B82F6","Indigo":"#4F46E5","Violet":"#8B5CF6"};
+
+        // Quiz: which color comes at position X?
+        const numRounds = diff === "hard" ? 7 : diff === "medium" ? 5 : 4;
+        let idx = 0, score = 0;
+        const rounds = [];
+        const positions = shuffle([0,1,2,3,4,5,6]).slice(0, numRounds);
+        positions.forEach(pos => {
+            const correct = rainbow[pos];
+            const wrong = shuffle(rainbow.filter(c => c !== correct)).slice(0, 3);
+            rounds.push({ pos: pos + 1, answer: correct, options: shuffle([correct, ...wrong]) });
+        });
+
+        function showRound() {
+            const r = rounds[idx];
+            area.innerHTML = `
+                <div class="mg-progress"><div class="mg-progress-fill" style="width:${(idx/rounds.length)*100}%"></div></div>
+                <p class="mg-prompt">🌈 What is the <strong>#${r.pos}</strong> color of the rainbow?</p>
+                <div style="display:flex;gap:4px;justify-content:center;margin:15px 0">
+                    ${rainbow.map((c,i) => `<div style="width:30px;height:60px;background:${rainbowColors[c]};border-radius:${i===0?'12px 0 0 12px':i===6?'0 12px 12px 0':'0'};display:flex;align-items:center;justify-content:center;color:white;font-weight:700;font-size:0.7rem">${i===r.pos-1?'?':''}</div>`).join("")}
+                </div>
+                <div class="mg-options" id="rp-opts"></div>
+                <div class="mg-feedback" id="rp-fb"></div>
+            `;
+            markQuestionStart();
+            const optsEl = area.querySelector("#rp-opts");
+            r.options.forEach(opt => {
+                const btn = document.createElement("button"); btn.className = "mg-option-btn"; btn.style.background = rainbowColors[opt]; btn.style.color = "white"; btn.textContent = opt;
+                btn.addEventListener("click", () => handleAns(btn, opt, r.answer)); optsEl.appendChild(btn);
+            });
+            currentHintCallback = () => { showMascot(pickRandom(mascotTips.rainbowPainter), 3000); };
+        }
+
+        function handleAns(btn, chosen, correct) {
+            area.querySelectorAll(".mg-option-btn").forEach(b => b.disabled = true);
+            const fb = area.querySelector("#rp-fb"); const isCorrect = chosen === correct;
+            recordAnswer("rainbowPainter", isCorrect);
+            if (isCorrect) { btn.classList.add("correct"); fb.textContent = "✅ Beautiful rainbow!"; fb.className = "mg-feedback good"; score++; addStreak(); addPoints("rainbowPainter", true); playCorrect(); owlReactCorrect(); }
+            else { btn.classList.add("wrong"); area.querySelectorAll(".mg-option-btn").forEach(b => { if(b.textContent===correct) b.classList.add("correct"); }); fb.textContent = `❌ It's ${correct}!`; fb.className = "mg-feedback bad"; resetStreak(); playWrong(); owlReactWrong(); }
+            setTimeout(() => { idx++; if (idx < rounds.length) showRound(); else finishGame_generic("rainbowPainter", score, rounds.length, diff, area, gameRainbowPainter); }, 1200);
+        }
+        showRound();
+    }
+
+    /* ================================================================
+       14. COLOR MATCH – Name that color
+       ================================================================ */
+    function gameColorMatch(area) {
+        const diff = getDifficulty("colorMatch");
+        const allItems = [
+            { display: "🟥", answer: "Red", options: ["Red","Blue","Green","Yellow"] },
+            { display: "🟦", answer: "Blue", options: ["Red","Blue","Green","Purple"] },
+            { display: "🟩", answer: "Green", options: ["Green","Blue","Yellow","Brown"] },
+            { display: "🟨", answer: "Yellow", options: ["Orange","Yellow","Gold","Red"] },
+            { display: "🟪", answer: "Purple", options: ["Purple","Blue","Pink","Red"] },
+            { display: "🟧", answer: "Orange", options: ["Orange","Red","Yellow","Brown"] },
+            { display: "⬛", answer: "Black", options: ["Black","Gray","Brown","Dark Blue"] },
+            { display: "⬜", answer: "White", options: ["White","Gray","Silver","Cream"] },
+            { display: "🟫", answer: "Brown", options: ["Brown","Red","Orange","Black"] },
+            { display: "💗", answer: "Pink", options: ["Pink","Red","Purple","Magenta"] },
+        ];
+        const numRounds = diff === "hard" ? 8 : diff === "medium" ? 6 : 5;
+        const rounds = shuffle(allItems).slice(0, numRounds);
+        let idx = 0, score = 0;
+
+        function showRound() {
+            const r = rounds[idx];
+            area.innerHTML = `
+                <div class="mg-progress"><div class="mg-progress-fill" style="width:${(idx/rounds.length)*100}%"></div></div>
+                <p class="mg-prompt">What color is this?</p>
+                <div class="mg-big-display">${r.display}</div>
+                <div class="mg-options" id="cmatch-opts"></div>
+                <div class="mg-feedback" id="cmatch-fb"></div>
+            `;
+            markQuestionStart();
+            const optsEl = area.querySelector("#cmatch-opts");
+            shuffle(r.options).forEach(opt => {
+                const btn = document.createElement("button"); btn.className = "mg-option-btn"; btn.textContent = opt;
+                btn.addEventListener("click", () => handleAns(btn, opt, r.answer)); optsEl.appendChild(btn);
+            });
+            currentHintCallback = () => { optsEl.querySelectorAll(".mg-option-btn").forEach(b => { if(b.textContent===r.answer) b.classList.add("hint-glow"); }); showMascot(pickRandom(mascotTips.colorMatch), 3000); };
+        }
+
+        function handleAns(btn, chosen, correct) {
+            area.querySelectorAll(".mg-option-btn").forEach(b => b.disabled = true);
+            const fb = area.querySelector("#cmatch-fb"); const isCorrect = chosen === correct;
+            recordAnswer("colorMatch", isCorrect);
+            if (isCorrect) { btn.classList.add("correct"); fb.textContent = "✅ You know your colors!"; fb.className = "mg-feedback good"; score++; addStreak(); addPoints("colorMatch", true); playCorrect(); owlReactCorrect(); }
+            else { btn.classList.add("wrong"); area.querySelectorAll(".mg-option-btn").forEach(b => { if(b.textContent===correct) b.classList.add("correct"); }); fb.textContent = `❌ It's ${correct}!`; fb.className = "mg-feedback bad"; resetStreak(); playWrong(); owlReactWrong(); }
+            setTimeout(() => { idx++; if (idx < rounds.length) showRound(); else finishGame_generic("colorMatch", score, rounds.length, diff, area, gameColorMatch); }, 1200);
+        }
+        showRound();
+    }
+
+    /* ================================================================
+       15. WORD BUILDER – Unscramble the letters to spell the word
+       ================================================================ */
+    function gameWordBuilder(area) {
+        const diff = getDifficulty("wordBuilder");
+        const easyWords = [
+            { word: "CAT", emoji: "🐱" }, { word: "DOG", emoji: "🐕" }, { word: "SUN", emoji: "☀️" },
+            { word: "HAT", emoji: "🎩" }, { word: "BUS", emoji: "🚌" }, { word: "CUP", emoji: "🥤" },
+        ];
+        const medWords = [
+            { word: "FISH", emoji: "🐟" }, { word: "BALL", emoji: "⚽" }, { word: "STAR", emoji: "⭐" },
+            { word: "TREE", emoji: "🌳" }, { word: "FROG", emoji: "🐸" }, { word: "MOON", emoji: "🌙" },
+        ];
+        const hardWords = [
+            { word: "APPLE", emoji: "🍎" }, { word: "HOUSE", emoji: "🏠" }, { word: "TIGER", emoji: "🐯" },
+            { word: "CANDY", emoji: "🍬" }, { word: "CLOUD", emoji: "☁️" }, { word: "PLANT", emoji: "🌱" },
+        ];
+
+        let pool = diff === "hard" ? [...easyWords,...medWords,...hardWords] : diff === "medium" ? [...easyWords,...medWords] : easyWords;
+        const numRounds = diff === "hard" ? 6 : diff === "medium" ? 5 : 4;
+        const rounds = shuffle(pool).slice(0, numRounds);
+        let idx = 0, score = 0;
+
+        function showRound() {
+            const r = rounds[idx];
+            const scrambled = shuffle(r.word.split(""));
+            let selected = [];
+            area.innerHTML = `
+                <div class="mg-progress"><div class="mg-progress-fill" style="width:${(idx/rounds.length)*100}%"></div></div>
+                <p class="mg-prompt">Unscramble the letters to spell the word!</p>
+                <div class="mg-big-display">${r.emoji}</div>
+                <div class="word-build-slots" id="wb-slots" style="display:flex;gap:8px;justify-content:center;margin:10px 0;min-height:50px"></div>
+                <div class="word-build-letters" id="wb-letters" style="display:flex;gap:8px;justify-content:center;margin:15px 0;flex-wrap:wrap"></div>
+                <div class="mg-feedback" id="wb-fb"></div>
+                <button class="mg-next-btn" id="wb-clear" style="background:linear-gradient(135deg,#F87171,#EF4444)">Clear 🔄</button>
+            `;
+            markQuestionStart();
+
+            // Create empty slots
+            const slotsEl = area.querySelector("#wb-slots");
+            for (let i = 0; i < r.word.length; i++) {
+                const slot = document.createElement("div");
+                slot.className = "wb-slot";
+                slot.style.cssText = "width:45px;height:50px;border:3px dashed #CBD5E1;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.5rem;font-weight:700;background:white";
+                slotsEl.appendChild(slot);
+            }
+
+            const lettersEl = area.querySelector("#wb-letters");
+            scrambled.forEach((letter, i) => {
+                const btn = document.createElement("button");
+                btn.className = "mg-option-btn";
+                btn.textContent = letter;
+                btn.style.cssText = "min-width:45px;padding:12px";
+                btn.dataset.idx = i;
+                btn.addEventListener("click", () => {
+                    if (btn.disabled) return;
+                    playClick();
+                    btn.disabled = true;
+                    btn.style.opacity = "0.3";
+                    selected.push(letter);
+                    const slots = slotsEl.querySelectorAll(".wb-slot");
+                    slots[selected.length - 1].textContent = letter;
+                    if (selected.length === r.word.length) checkWord();
+                });
+                lettersEl.appendChild(btn);
+            });
+
+            area.querySelector("#wb-clear").addEventListener("click", () => {
+                playClick();
+                selected = [];
+                slotsEl.querySelectorAll(".wb-slot").forEach(s => s.textContent = "");
+                lettersEl.querySelectorAll("button").forEach(b => { b.disabled = false; b.style.opacity = "1"; });
+            });
+
+            function checkWord() {
+                const fb = area.querySelector("#wb-fb");
+                const spelled = selected.join("");
+                const isCorrect = spelled === r.word;
+                recordAnswer("wordBuilder", isCorrect);
+                if (isCorrect) {
+                    fb.textContent = `✅ You spelled ${r.word}!`; fb.className = "mg-feedback good";
+                    score++; addStreak(); addPoints("wordBuilder", true); playCorrect(); owlReactCorrect();
+                    setTimeout(() => { idx++; if (idx < rounds.length) showRound(); else finishGame_generic("wordBuilder", score, rounds.length, diff, area, gameWordBuilder); }, 1200);
+                } else {
+                    fb.textContent = "❌ Not quite! Try again!"; fb.className = "mg-feedback bad"; playWrong();
+                    setTimeout(() => { selected = []; slotsEl.querySelectorAll(".wb-slot").forEach(s => s.textContent = ""); lettersEl.querySelectorAll("button").forEach(b => { b.disabled = false; b.style.opacity = "1"; }); fb.textContent = ""; fb.className = "mg-feedback"; }, 1000);
+                }
+            }
+
+            currentHintCallback = () => {
+                const nextIdx = selected.length;
+                if (nextIdx < r.word.length) showMascot(`The next letter is "${r.word[nextIdx]}"! ✏️`, 3000);
+            };
+        }
+        showRound();
+    }
+
+    /* ================================================================
+       16. RHYME TIME – Find the rhyming word
+       ================================================================ */
+    function gameRhymeTime(area) {
+        const diff = getDifficulty("rhymeTime");
+        const allItems = [
+            { word: "Cat", answer: "Hat", options: ["Hat","Dog","Sun","Red"] },
+            { word: "Dog", answer: "Log", options: ["Log","Cat","Pen","Sit"] },
+            { word: "Sun", answer: "Fun", options: ["Fun","Sad","Big","Hot"] },
+            { word: "Cake", answer: "Lake", options: ["Lake","Pie","Cup","Sock"] },
+            { word: "Ball", answer: "Tall", options: ["Tall","Big","Run","Jump"] },
+            { word: "Bear", answer: "Chair", options: ["Chair","Boat","Fish","Tree"] },
+            { word: "Moon", answer: "Spoon", options: ["Spoon","Star","Night","Dark"] },
+            { word: "Tree", answer: "Bee", options: ["Bee","Bug","Ant","Leaf"] },
+            { word: "Pan", answer: "Fan", options: ["Fan","Pot","Fork","Cup"] },
+            { word: "King", answer: "Ring", options: ["Ring","Queen","Crown","Sit"] },
+            { word: "Day", answer: "Play", options: ["Play","Night","Sun","Work"] },
+            { word: "Star", answer: "Car", options: ["Car","Moon","Bright","Sky"] },
+        ];
+        const numRounds = diff === "hard" ? 8 : diff === "medium" ? 6 : 5;
+        const rounds = shuffle(allItems).slice(0, numRounds);
+        let idx = 0, score = 0;
+
+        function showRound() {
+            const r = rounds[idx];
+            area.innerHTML = `
+                <div class="mg-progress"><div class="mg-progress-fill" style="width:${(idx/rounds.length)*100}%"></div></div>
+                <p class="mg-prompt">Which word rhymes with <strong>${sanitize(r.word)}</strong>?</p>
+                <div class="mg-big-display" style="font-size:3rem">🎤 ${sanitize(r.word)}</div>
+                <div class="mg-options" id="rt-opts"></div>
+                <div class="mg-feedback" id="rt-fb"></div>
+            `;
+            markQuestionStart();
+            const optsEl = area.querySelector("#rt-opts");
+            shuffle(r.options).forEach(opt => {
+                const btn = document.createElement("button"); btn.className = "mg-option-btn"; btn.textContent = opt;
+                btn.addEventListener("click", () => handleAns(btn, opt, r.answer)); optsEl.appendChild(btn);
+            });
+            currentHintCallback = () => { optsEl.querySelectorAll(".mg-option-btn").forEach(b => { if(b.textContent===r.answer) b.classList.add("hint-glow"); }); showMascot(pickRandom(mascotTips.rhymeTime), 3000); };
+        }
+
+        function handleAns(btn, chosen, correct) {
+            area.querySelectorAll(".mg-option-btn").forEach(b => b.disabled = true);
+            const fb = area.querySelector("#rt-fb"); const isCorrect = chosen === correct;
+            recordAnswer("rhymeTime", isCorrect);
+            if (isCorrect) { btn.classList.add("correct"); fb.textContent = `✅ ${rounds[idx].word} and ${correct} rhyme!`; fb.className = "mg-feedback good"; score++; addStreak(); addPoints("rhymeTime", true); playCorrect(); owlReactCorrect(); }
+            else { btn.classList.add("wrong"); area.querySelectorAll(".mg-option-btn").forEach(b => { if(b.textContent===correct) b.classList.add("correct"); }); fb.textContent = `❌ ${rounds[idx].word} rhymes with ${correct}!`; fb.className = "mg-feedback bad"; resetStreak(); playWrong(); owlReactWrong(); }
+            setTimeout(() => { idx++; if (idx < rounds.length) showRound(); else finishGame_generic("rhymeTime", score, rounds.length, diff, area, gameRhymeTime); }, 1200);
+        }
+        showRound();
+    }
+
+    /* ================================================================
+       17. PICTURE WORDS – Match emoji pictures to words
+       ================================================================ */
+    function gamePictureWords(area) {
+        const diff = getDifficulty("pictureWords");
+        const allItems = [
+            { emoji: "🏠", answer: "House", options: ["House","Tree","Car","Book"] },
+            { emoji: "🌳", answer: "Tree", options: ["Tree","Flower","Bush","Leaf"] },
+            { emoji: "🚗", answer: "Car", options: ["Car","Bus","Bike","Plane"] },
+            { emoji: "📚", answer: "Book", options: ["Book","Paper","Pen","Bag"] },
+            { emoji: "🐸", answer: "Frog", options: ["Frog","Fish","Bird","Bug"] },
+            { emoji: "🌺", answer: "Flower", options: ["Flower","Tree","Leaf","Grass"] },
+            { emoji: "✈️", answer: "Plane", options: ["Plane","Bird","Kite","Cloud"] },
+            { emoji: "🍕", answer: "Pizza", options: ["Pizza","Cake","Bread","Cheese"] },
+            { emoji: "🐢", answer: "Turtle", options: ["Turtle","Frog","Snake","Lizard"] },
+            { emoji: "🌻", answer: "Sunflower", options: ["Sunflower","Daisy","Rose","Tulip"] },
+            { emoji: "🎸", answer: "Guitar", options: ["Guitar","Piano","Drum","Violin"] },
+            { emoji: "🦁", answer: "Lion", options: ["Lion","Tiger","Bear","Wolf"] },
+        ];
+        const numRounds = diff === "hard" ? 8 : diff === "medium" ? 6 : 5;
+        const rounds = shuffle(allItems).slice(0, numRounds);
+        let idx = 0, score = 0;
+
+        function showRound() {
+            const r = rounds[idx];
+            area.innerHTML = `
+                <div class="mg-progress"><div class="mg-progress-fill" style="width:${(idx/rounds.length)*100}%"></div></div>
+                <p class="mg-prompt">What is this?</p>
+                <div class="mg-big-display">${r.emoji}</div>
+                <div class="mg-options" id="pw-opts"></div>
+                <div class="mg-feedback" id="pw-fb"></div>
+            `;
+            markQuestionStart();
+            const optsEl = area.querySelector("#pw-opts");
+            shuffle(r.options).forEach(opt => {
+                const btn = document.createElement("button"); btn.className = "mg-option-btn"; btn.textContent = opt;
+                btn.addEventListener("click", () => handleAns(btn, opt, r.answer)); optsEl.appendChild(btn);
+            });
+            currentHintCallback = () => { optsEl.querySelectorAll(".mg-option-btn").forEach(b => { if(b.textContent===r.answer) b.classList.add("hint-glow"); }); showMascot(pickRandom(mascotTips.pictureWords), 3000); };
+        }
+
+        function handleAns(btn, chosen, correct) {
+            area.querySelectorAll(".mg-option-btn").forEach(b => b.disabled = true);
+            const fb = area.querySelector("#pw-fb"); const isCorrect = chosen === correct;
+            recordAnswer("pictureWords", isCorrect);
+            if (isCorrect) { btn.classList.add("correct"); fb.textContent = `✅ That's a ${correct}!`; fb.className = "mg-feedback good"; score++; addStreak(); addPoints("pictureWords", true); playCorrect(); owlReactCorrect(); }
+            else { btn.classList.add("wrong"); area.querySelectorAll(".mg-option-btn").forEach(b => { if(b.textContent===correct) b.classList.add("correct"); }); fb.textContent = `❌ It's a ${correct}!`; fb.className = "mg-feedback bad"; resetStreak(); playWrong(); owlReactWrong(); }
+            setTimeout(() => { idx++; if (idx < rounds.length) showRound(); else finishGame_generic("pictureWords", score, rounds.length, diff, area, gamePictureWords); }, 1200);
+        }
+        showRound();
+    }
+
+    /* ================================================================
+       18. OPPOSITES – Find the opposite word
+       ================================================================ */
+    function gameOpposites(area) {
+        const diff = getDifficulty("opposites");
+        const allItems = [
+            { word: "Hot 🔥", answer: "Cold", options: ["Cold","Warm","Fast","Soft"] },
+            { word: "Big 🐘", answer: "Small", options: ["Small","Tall","Heavy","Wide"] },
+            { word: "Happy 😊", answer: "Sad", options: ["Sad","Angry","Tired","Silly"] },
+            { word: "Up ⬆️", answer: "Down", options: ["Down","Left","Right","Over"] },
+            { word: "Fast 🏃", answer: "Slow", options: ["Slow","Quick","Strong","Tiny"] },
+            { word: "Day ☀️", answer: "Night", options: ["Night","Evening","Morning","Dark"] },
+            { word: "Open 📖", answer: "Closed", options: ["Closed","Broken","Empty","Full"] },
+            { word: "Tall 🦒", answer: "Short", options: ["Short","Small","Thin","Flat"] },
+            { word: "Light 💡", answer: "Dark", options: ["Dark","Bright","Dim","Gray"] },
+            { word: "Old 👴", answer: "Young", options: ["Young","New","Small","Fresh"] },
+            { word: "Loud 📢", answer: "Quiet", options: ["Quiet","Soft","Calm","Still"] },
+            { word: "Full 🥤", answer: "Empty", options: ["Empty","Half","Light","Dry"] },
+        ];
+        const numRounds = diff === "hard" ? 8 : diff === "medium" ? 6 : 5;
+        const rounds = shuffle(allItems).slice(0, numRounds);
+        let idx = 0, score = 0;
+
+        function showRound() {
+            const r = rounds[idx];
+            area.innerHTML = `
+                <div class="mg-progress"><div class="mg-progress-fill" style="width:${(idx/rounds.length)*100}%"></div></div>
+                <p class="mg-prompt">What is the OPPOSITE of:</p>
+                <div class="mg-big-display" style="font-size:3rem">${r.word}</div>
+                <div class="mg-options" id="opp-opts"></div>
+                <div class="mg-feedback" id="opp-fb"></div>
+            `;
+            markQuestionStart();
+            const optsEl = area.querySelector("#opp-opts");
+            shuffle(r.options).forEach(opt => {
+                const btn = document.createElement("button"); btn.className = "mg-option-btn"; btn.textContent = opt;
+                btn.addEventListener("click", () => handleAns(btn, opt, r.answer)); optsEl.appendChild(btn);
+            });
+            currentHintCallback = () => { optsEl.querySelectorAll(".mg-option-btn").forEach(b => { if(b.textContent===r.answer) b.classList.add("hint-glow"); }); showMascot(pickRandom(mascotTips.opposites), 3000); };
+        }
+
+        function handleAns(btn, chosen, correct) {
+            area.querySelectorAll(".mg-option-btn").forEach(b => b.disabled = true);
+            const fb = area.querySelector("#opp-fb"); const isCorrect = chosen === correct;
+            recordAnswer("opposites", isCorrect);
+            if (isCorrect) { btn.classList.add("correct"); fb.textContent = "✅ That's the opposite!"; fb.className = "mg-feedback good"; score++; addStreak(); addPoints("opposites", true); playCorrect(); owlReactCorrect(); }
+            else { btn.classList.add("wrong"); area.querySelectorAll(".mg-option-btn").forEach(b => { if(b.textContent===correct) b.classList.add("correct"); }); fb.textContent = `❌ The opposite is ${correct}!`; fb.className = "mg-feedback bad"; resetStreak(); playWrong(); owlReactWrong(); }
+            setTimeout(() => { idx++; if (idx < rounds.length) showRound(); else finishGame_generic("opposites", score, rounds.length, diff, area, gameOpposites); }, 1200);
+        }
+        showRound();
+    }
+
+    /* ================================================================
+       19. COUNTING – Count the emojis
+       ================================================================ */
+    function gameCounting(area) {
+        const diff = getDifficulty("counting");
+        const things = ["🍎","🌟","🐶","🦋","🌺","🎈","🐱","🍌","⚽","🎀"];
+        const numRounds = diff === "hard" ? 7 : diff === "medium" ? 6 : 5;
+        const maxCount = diff === "hard" ? 12 : diff === "medium" ? 8 : 5;
+        let idx = 0, score = 0;
+        const rounds = [];
+        for (let i = 0; i < numRounds; i++) {
+            const emoji = pickRandom(things);
+            const count = 2 + Math.floor(Math.random() * (maxCount - 1));
+            const wrong1 = Math.max(1, count + (Math.random() < 0.5 ? 1 : -1));
+            const wrong2 = Math.max(1, count + (Math.random() < 0.5 ? 2 : -2));
+            const wrong3 = Math.max(1, count + 3);
+            const opts = shuffle([String(count), String(wrong1), String(wrong2), String(wrong3)]);
+            // deduplicate
+            const unique = [...new Set(opts)];
+            while (unique.length < 4) unique.push(String(count + unique.length + 1));
+            rounds.push({ emoji, count, display: Array(count).fill(emoji).join(" "), answer: String(count), options: shuffle(unique) });
+        }
+
+        function showRound() {
+            const r = rounds[idx];
+            area.innerHTML = `
+                <div class="mg-progress"><div class="mg-progress-fill" style="width:${(idx/rounds.length)*100}%"></div></div>
+                <p class="mg-prompt">How many ${r.emoji} do you see?</p>
+                <div style="font-size:2.2rem;text-align:center;margin:15px 0;line-height:2;max-width:400px;word-wrap:break-word">${r.display}</div>
+                <div class="mg-options" id="cnt-opts"></div>
+                <div class="mg-feedback" id="cnt-fb"></div>
+            `;
+            markQuestionStart();
+            const optsEl = area.querySelector("#cnt-opts");
+            r.options.forEach(opt => {
+                const btn = document.createElement("button"); btn.className = "mg-option-btn"; btn.textContent = opt;
+                btn.addEventListener("click", () => handleAns(btn, opt, r.answer)); optsEl.appendChild(btn);
+            });
+            currentHintCallback = () => { showMascot(`Try counting them one by one... point to each! 👆`, 3000); };
+        }
+
+        function handleAns(btn, chosen, correct) {
+            area.querySelectorAll(".mg-option-btn").forEach(b => b.disabled = true);
+            const fb = area.querySelector("#cnt-fb"); const isCorrect = chosen === correct;
+            recordAnswer("counting", isCorrect);
+            if (isCorrect) { btn.classList.add("correct"); fb.textContent = `✅ Yes, there are ${correct}!`; fb.className = "mg-feedback good"; score++; addStreak(); addPoints("counting", true); playCorrect(); owlReactCorrect(); }
+            else { btn.classList.add("wrong"); area.querySelectorAll(".mg-option-btn").forEach(b => { if(b.textContent===correct) b.classList.add("correct"); }); fb.textContent = `❌ There are ${correct}!`; fb.className = "mg-feedback bad"; resetStreak(); playWrong(); owlReactWrong(); }
+            setTimeout(() => { idx++; if (idx < rounds.length) showRound(); else finishGame_generic("counting", score, rounds.length, diff, area, gameCounting); }, 1200);
+        }
+        showRound();
+    }
+
+    /* ================================================================
+       20. ADDITION FUN – Simple addition problems
+       ================================================================ */
+    function gameAdditionFun(area) {
+        const diff = getDifficulty("additionFun");
+        const maxNum = diff === "hard" ? 10 : diff === "medium" ? 7 : 5;
+        const numRounds = diff === "hard" ? 7 : diff === "medium" ? 6 : 5;
+        let idx = 0, score = 0;
+        const rounds = [];
+        for (let i = 0; i < numRounds; i++) {
+            const a = 1 + Math.floor(Math.random() * maxNum);
+            const b = 1 + Math.floor(Math.random() * maxNum);
+            const answer = a + b;
+            const opts = new Set([answer]);
+            while (opts.size < 4) opts.add(Math.max(2, answer + Math.floor(Math.random() * 5) - 2));
+            rounds.push({ a, b, answer: String(answer), emoji: "🍎", options: shuffle([...opts].map(String)) });
+        }
+
+        function showRound() {
+            const r = rounds[idx];
+            area.innerHTML = `
+                <div class="mg-progress"><div class="mg-progress-fill" style="width:${(idx/rounds.length)*100}%"></div></div>
+                <p class="mg-prompt">What is <strong>${r.a} + ${r.b}</strong>?</p>
+                <div style="font-size:2rem;text-align:center;margin:10px 0">${Array(r.a).fill(r.emoji).join("")} + ${Array(r.b).fill(r.emoji).join("")}</div>
+                <div class="mg-options" id="add-opts"></div>
+                <div class="mg-feedback" id="add-fb"></div>
+            `;
+            markQuestionStart();
+            const optsEl = area.querySelector("#add-opts");
+            r.options.forEach(opt => {
+                const btn = document.createElement("button"); btn.className = "mg-option-btn"; btn.textContent = opt;
+                btn.addEventListener("click", () => handleAns(btn, opt, r.answer)); optsEl.appendChild(btn);
+            });
+            currentHintCallback = () => { showMascot(`Count all the ${r.emoji} together! ${r.a} plus ${r.b}...`, 3000); };
+        }
+
+        function handleAns(btn, chosen, correct) {
+            area.querySelectorAll(".mg-option-btn").forEach(b => b.disabled = true);
+            const fb = area.querySelector("#add-fb"); const isCorrect = chosen === correct;
+            recordAnswer("additionFun", isCorrect);
+            if (isCorrect) { btn.classList.add("correct"); fb.textContent = `✅ ${rounds[idx].a} + ${rounds[idx].b} = ${correct}!`; fb.className = "mg-feedback good"; score++; addStreak(); addPoints("additionFun", true); playCorrect(); owlReactCorrect(); }
+            else { btn.classList.add("wrong"); area.querySelectorAll(".mg-option-btn").forEach(b => { if(b.textContent===correct) b.classList.add("correct"); }); fb.textContent = `❌ It's ${correct}!`; fb.className = "mg-feedback bad"; resetStreak(); playWrong(); owlReactWrong(); }
+            setTimeout(() => { idx++; if (idx < rounds.length) showRound(); else finishGame_generic("additionFun", score, rounds.length, diff, area, gameAdditionFun); }, 1200);
+        }
+        showRound();
+    }
+
+    /* ================================================================
+       21. NUMBER ORDER – Put numbers in order
+       ================================================================ */
+    function gameNumberOrder(area) {
+        const diff = getDifficulty("numberOrder");
+        const count = diff === "hard" ? 6 : diff === "medium" ? 5 : 4;
+        const maxStart = diff === "hard" ? 15 : diff === "medium" ? 10 : 5;
+        const numRounds = diff === "hard" ? 5 : diff === "medium" ? 4 : 3;
+        let idx = 0, score = 0;
+        const rounds = [];
+        for (let i = 0; i < numRounds; i++) {
+            const start = 1 + Math.floor(Math.random() * maxStart);
+            const nums = [];
+            for (let j = 0; j < count; j++) nums.push(start + j * (1 + Math.floor(Math.random() * 2)));
+            rounds.push({ sorted: [...nums], scrambled: shuffle([...nums]) });
+        }
+
+        function showRound() {
+            const r = rounds[idx];
+            let playerOrder = [];
+            area.innerHTML = `
+                <div class="mg-progress"><div class="mg-progress-fill" style="width:${(idx/rounds.length)*100}%"></div></div>
+                <p class="mg-prompt">Tap the numbers from smallest to biggest!</p>
+                <div id="no-placed" style="display:flex;gap:8px;justify-content:center;margin:15px 0;min-height:55px;flex-wrap:wrap"></div>
+                <div id="no-numbers" style="display:flex;gap:10px;justify-content:center;margin:15px 0;flex-wrap:wrap"></div>
+                <div class="mg-feedback" id="no-fb"></div>
+            `;
+            markQuestionStart();
+            const numsEl = area.querySelector("#no-numbers");
+            const placedEl = area.querySelector("#no-placed");
+
+            r.scrambled.forEach(num => {
+                const btn = document.createElement("button"); btn.className = "mg-option-btn"; btn.textContent = num;
+                btn.addEventListener("click", () => {
+                    if (btn.disabled) return;
+                    playClick();
+                    const expected = r.sorted[playerOrder.length];
+                    if (num === expected) {
+                        btn.disabled = true; btn.style.opacity = "0.3";
+                        playerOrder.push(num);
+                        const placed = document.createElement("div");
+                        placed.style.cssText = "background:#D1FAE5;border:2px solid #34D399;border-radius:12px;padding:10px 16px;font-size:1.3rem;font-weight:700";
+                        placed.textContent = num;
+                        placedEl.appendChild(placed);
+                        playCorrect();
+                        if (playerOrder.length === r.sorted.length) {
+                            const fb = area.querySelector("#no-fb");
+                            fb.textContent = "✅ Perfect order!"; fb.className = "mg-feedback good";
+                            score++; addStreak(); recordAnswer("numberOrder", true); addPoints("numberOrder", true); owlReactCorrect();
+                            setTimeout(() => { idx++; if (idx < rounds.length) showRound(); else finishGame_generic("numberOrder", score, rounds.length, diff, area, gameNumberOrder); }, 1200);
+                        }
+                    } else {
+                        const fb = area.querySelector("#no-fb");
+                        fb.textContent = "❌ That's not the smallest! Try again."; fb.className = "mg-feedback bad";
+                        playWrong();
+                        setTimeout(() => { fb.textContent = ""; fb.className = "mg-feedback"; }, 1000);
+                    }
+                });
+                numsEl.appendChild(btn);
+            });
+
+            currentHintCallback = () => {
+                const next = r.sorted[playerOrder.length];
+                showMascot(`The next smallest number is ${next}! 🔢`, 3000);
+            };
+        }
+        showRound();
+    }
+
+    /* ================================================================
+       22. NUMBER BONDS – Pairs that make 10
+       ================================================================ */
+    function gameNumberBonds(area) {
+        const diff = getDifficulty("numberBonds");
+        const target = diff === "hard" ? 10 : diff === "medium" ? 10 : 10;
+        const numRounds = diff === "hard" ? 7 : diff === "medium" ? 6 : 5;
+        let idx = 0, score = 0;
+        const rounds = [];
+        for (let i = 0; i < numRounds; i++) {
+            const a = 1 + Math.floor(Math.random() * 9);
+            const answer = target - a;
+            const opts = new Set([answer]);
+            while (opts.size < 4) opts.add(Math.max(0, Math.min(10, answer + Math.floor(Math.random() * 5) - 2)));
+            rounds.push({ a, answer: String(answer), options: shuffle([...opts].map(String)) });
+        }
+
+        function showRound() {
+            const r = rounds[idx];
+            area.innerHTML = `
+                <div class="mg-progress"><div class="mg-progress-fill" style="width:${(idx/rounds.length)*100}%"></div></div>
+                <p class="mg-prompt">${r.a} + <strong>?</strong> = ${target}</p>
+                <div class="mg-big-display" style="font-size:3rem">🤝</div>
+                <div class="mg-options" id="nb-opts"></div>
+                <div class="mg-feedback" id="nb-fb"></div>
+            `;
+            markQuestionStart();
+            const optsEl = area.querySelector("#nb-opts");
+            r.options.forEach(opt => {
+                const btn = document.createElement("button"); btn.className = "mg-option-btn"; btn.textContent = opt;
+                btn.addEventListener("click", () => handleAns(btn, opt, r.answer)); optsEl.appendChild(btn);
+            });
+            currentHintCallback = () => { showMascot(`${r.a} + ? = ${target}. Count up from ${r.a} to ${target}!`, 3000); };
+        }
+
+        function handleAns(btn, chosen, correct) {
+            area.querySelectorAll(".mg-option-btn").forEach(b => b.disabled = true);
+            const fb = area.querySelector("#nb-fb"); const isCorrect = chosen === correct;
+            recordAnswer("numberBonds", isCorrect);
+            if (isCorrect) { btn.classList.add("correct"); fb.textContent = `✅ ${rounds[idx].a} + ${correct} = ${target}!`; fb.className = "mg-feedback good"; score++; addStreak(); addPoints("numberBonds", true); playCorrect(); owlReactCorrect(); }
+            else { btn.classList.add("wrong"); area.querySelectorAll(".mg-option-btn").forEach(b => { if(b.textContent===correct) b.classList.add("correct"); }); fb.textContent = `❌ It's ${correct}!`; fb.className = "mg-feedback bad"; resetStreak(); playWrong(); owlReactWrong(); }
+            setTimeout(() => { idx++; if (idx < rounds.length) showRound(); else finishGame_generic("numberBonds", score, rounds.length, diff, area, gameNumberBonds); }, 1200);
+        }
+        showRound();
+    }
+
+    /* ================================================================
+       23. SUBTRACTION – Simple subtraction problems
+       ================================================================ */
+    function gameSubtraction(area) {
+        const diff = getDifficulty("subtraction");
+        const maxNum = diff === "hard" ? 15 : diff === "medium" ? 10 : 7;
+        const numRounds = diff === "hard" ? 7 : diff === "medium" ? 6 : 5;
+        let idx = 0, score = 0;
+        const rounds = [];
+        for (let i = 0; i < numRounds; i++) {
+            const a = 3 + Math.floor(Math.random() * maxNum);
+            const b = 1 + Math.floor(Math.random() * (a - 1));
+            const answer = a - b;
+            const opts = new Set([answer]);
+            while (opts.size < 4) opts.add(Math.max(0, answer + Math.floor(Math.random() * 5) - 2));
+            rounds.push({ a, b, answer: String(answer), emoji: "🐟", options: shuffle([...opts].map(String)) });
+        }
+
+        function showRound() {
+            const r = rounds[idx];
+            area.innerHTML = `
+                <div class="mg-progress"><div class="mg-progress-fill" style="width:${(idx/rounds.length)*100}%"></div></div>
+                <p class="mg-prompt">What is <strong>${r.a} - ${r.b}</strong>?</p>
+                <div style="font-size:2rem;text-align:center;margin:10px 0">${Array(r.a).fill(r.emoji).join("")}<br><span style="text-decoration:line-through;opacity:0.4">${Array(r.b).fill(r.emoji).join("")}</span> swim away!</div>
+                <div class="mg-options" id="sub-opts"></div>
+                <div class="mg-feedback" id="sub-fb"></div>
+            `;
+            markQuestionStart();
+            const optsEl = area.querySelector("#sub-opts");
+            r.options.forEach(opt => {
+                const btn = document.createElement("button"); btn.className = "mg-option-btn"; btn.textContent = opt;
+                btn.addEventListener("click", () => handleAns(btn, opt, r.answer)); optsEl.appendChild(btn);
+            });
+            currentHintCallback = () => { showMascot(`Start with ${r.a} and take away ${r.b}. Count backwards!`, 3000); };
+        }
+
+        function handleAns(btn, chosen, correct) {
+            area.querySelectorAll(".mg-option-btn").forEach(b => b.disabled = true);
+            const fb = area.querySelector("#sub-fb"); const isCorrect = chosen === correct;
+            recordAnswer("subtraction", isCorrect);
+            if (isCorrect) { btn.classList.add("correct"); fb.textContent = `✅ ${rounds[idx].a} - ${rounds[idx].b} = ${correct}!`; fb.className = "mg-feedback good"; score++; addStreak(); addPoints("subtraction", true); playCorrect(); owlReactCorrect(); }
+            else { btn.classList.add("wrong"); area.querySelectorAll(".mg-option-btn").forEach(b => { if(b.textContent===correct) b.classList.add("correct"); }); fb.textContent = `❌ It's ${correct}!`; fb.className = "mg-feedback bad"; resetStreak(); playWrong(); owlReactWrong(); }
+            setTimeout(() => { idx++; if (idx < rounds.length) showRound(); else finishGame_generic("subtraction", score, rounds.length, diff, area, gameSubtraction); }, 1200);
+        }
+        showRound();
+    }
+
+    /* ================================================================
+       24. SHAPE COUNT – Count specific shapes
+       ================================================================ */
+    function gameShapeCount(area) {
+        const diff = getDifficulty("shapeCount");
+        const shapes = ["⭐","🔷","🔴","🟢","🟡","🔺","⬜","💜"];
+        const numRounds = diff === "hard" ? 6 : diff === "medium" ? 5 : 4;
+        let idx = 0, score = 0;
+        const rounds = [];
+        for (let i = 0; i < numRounds; i++) {
+            const target = pickRandom(shapes);
+            const totalShapes = 8 + Math.floor(Math.random() * 6);
+            const targetCount = 2 + Math.floor(Math.random() * 4);
+            const display = [];
+            for (let j = 0; j < targetCount; j++) display.push(target);
+            for (let j = targetCount; j < totalShapes; j++) display.push(pickRandom(shapes.filter(s => s !== target)));
+            const opts = new Set([targetCount]);
+            while (opts.size < 4) opts.add(Math.max(1, targetCount + Math.floor(Math.random() * 5) - 2));
+            rounds.push({ target, display: shuffle(display), answer: String(targetCount), options: shuffle([...opts].map(String)) });
+        }
+
+        function showRound() {
+            const r = rounds[idx];
+            area.innerHTML = `
+                <div class="mg-progress"><div class="mg-progress-fill" style="width:${(idx/rounds.length)*100}%"></div></div>
+                <p class="mg-prompt">How many ${r.target} do you see?</p>
+                <div style="font-size:2.2rem;text-align:center;margin:15px 0;line-height:2;max-width:400px">${r.display.join(" ")}</div>
+                <div class="mg-options" id="sc-opts"></div>
+                <div class="mg-feedback" id="sc-fb"></div>
+            `;
+            markQuestionStart();
+            const optsEl = area.querySelector("#sc-opts");
+            r.options.forEach(opt => {
+                const btn = document.createElement("button"); btn.className = "mg-option-btn"; btn.textContent = opt;
+                btn.addEventListener("click", () => handleAns(btn, opt, r.answer)); optsEl.appendChild(btn);
+            });
+            currentHintCallback = () => { showMascot(`Point to each ${r.target} as you count! 👆`, 3000); };
+        }
+
+        function handleAns(btn, chosen, correct) {
+            area.querySelectorAll(".mg-option-btn").forEach(b => b.disabled = true);
+            const fb = area.querySelector("#sc-fb"); const isCorrect = chosen === correct;
+            recordAnswer("shapeCount", isCorrect);
+            if (isCorrect) { btn.classList.add("correct"); fb.textContent = `✅ There are ${correct} of them!`; fb.className = "mg-feedback good"; score++; addStreak(); addPoints("shapeCount", true); playCorrect(); owlReactCorrect(); }
+            else { btn.classList.add("wrong"); area.querySelectorAll(".mg-option-btn").forEach(b => { if(b.textContent===correct) b.classList.add("correct"); }); fb.textContent = `❌ There are ${correct}!`; fb.className = "mg-feedback bad"; resetStreak(); playWrong(); owlReactWrong(); }
+            setTimeout(() => { idx++; if (idx < rounds.length) showRound(); else finishGame_generic("shapeCount", score, rounds.length, diff, area, gameShapeCount); }, 1200);
+        }
+        showRound();
+    }
+
+    /* ================================================================
+       25. LETTER MATCH – Match uppercase to lowercase
+       ================================================================ */
+    function gameLetterMatch(area) {
+        const diff = getDifficulty("letterMatch");
+        const alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
+        const numRounds = diff === "hard" ? 8 : diff === "medium" ? 6 : 5;
+        const rounds = shuffle(alphabet).slice(0, numRounds).map(letter => {
+            const lower = letter.toLowerCase();
+            const wrong = shuffle(alphabet.filter(l => l !== letter)).slice(0, 3).map(l => l.toLowerCase());
+            return { upper: letter, answer: lower, options: shuffle([lower, ...wrong]) };
+        });
+        let idx = 0, score = 0;
+
+        function showRound() {
+            const r = rounds[idx];
+            area.innerHTML = `
+                <div class="mg-progress"><div class="mg-progress-fill" style="width:${(idx/rounds.length)*100}%"></div></div>
+                <p class="mg-prompt">Which lowercase letter matches <strong>${r.upper}</strong>?</p>
+                <div class="mg-big-display" style="font-size:6rem;color:#8B5CF6">${r.upper}</div>
+                <div class="mg-options" id="lm-opts"></div>
+                <div class="mg-feedback" id="lm-fb"></div>
+            `;
+            markQuestionStart();
+            const optsEl = area.querySelector("#lm-opts");
+            r.options.forEach(opt => {
+                const btn = document.createElement("button"); btn.className = "mg-option-btn"; btn.style.fontSize = "2rem"; btn.textContent = opt;
+                btn.addEventListener("click", () => handleAns(btn, opt, r.answer)); optsEl.appendChild(btn);
+            });
+            currentHintCallback = () => { optsEl.querySelectorAll(".mg-option-btn").forEach(b => { if(b.textContent===r.answer) b.classList.add("hint-glow"); }); showMascot(pickRandom(mascotTips.letterMatch), 3000); };
+        }
+
+        function handleAns(btn, chosen, correct) {
+            area.querySelectorAll(".mg-option-btn").forEach(b => b.disabled = true);
+            const fb = area.querySelector("#lm-fb"); const isCorrect = chosen === correct;
+            recordAnswer("letterMatch", isCorrect);
+            if (isCorrect) { btn.classList.add("correct"); fb.textContent = `✅ ${rounds[idx].upper} = ${correct}!`; fb.className = "mg-feedback good"; score++; addStreak(); addPoints("letterMatch", true); playCorrect(); owlReactCorrect(); }
+            else { btn.classList.add("wrong"); area.querySelectorAll(".mg-option-btn").forEach(b => { if(b.textContent===correct) b.classList.add("correct"); }); fb.textContent = `❌ ${rounds[idx].upper} matches ${correct}!`; fb.className = "mg-feedback bad"; resetStreak(); playWrong(); owlReactWrong(); }
+            setTimeout(() => { idx++; if (idx < rounds.length) showRound(); else finishGame_generic("letterMatch", score, rounds.length, diff, area, gameLetterMatch); }, 1200);
+        }
+        showRound();
+    }
+
+    /* ================================================================
+       26. MISSING LETTERS – Fill in the blank letter
+       ================================================================ */
+    function gameMissingLetters(area) {
+        const diff = getDifficulty("missingLetters");
+        const allItems = [
+            { word: "CAT", missing: 1, display: "C_T", emoji: "🐱", answer: "A", options: ["A","E","O","U"] },
+            { word: "DOG", missing: 1, display: "D_G", emoji: "🐕", answer: "O", options: ["A","O","U","I"] },
+            { word: "SUN", missing: 0, display: "_UN", emoji: "☀️", answer: "S", options: ["S","R","F","B"] },
+            { word: "FISH", missing: 2, display: "FI_H", emoji: "🐟", answer: "S", options: ["S","T","C","R"] },
+            { word: "BALL", missing: 0, display: "_ALL", emoji: "⚽", answer: "B", options: ["B","T","W","H"] },
+            { word: "TREE", missing: 2, display: "TR_E", emoji: "🌳", answer: "E", options: ["E","A","I","O"] },
+            { word: "MOON", missing: 2, display: "MO_N", emoji: "🌙", answer: "O", options: ["O","A","E","U"] },
+            { word: "BIRD", missing: 0, display: "_IRD", emoji: "🐦", answer: "B", options: ["B","W","H","S"] },
+            { word: "CAKE", missing: 2, display: "CA_E", emoji: "🎂", answer: "K", options: ["K","T","M","S"] },
+            { word: "RAIN", missing: 2, display: "RA_N", emoji: "🌧️", answer: "I", options: ["I","E","O","A"] },
+        ];
+        const numRounds = diff === "hard" ? 7 : diff === "medium" ? 6 : 5;
+        const rounds = shuffle(allItems).slice(0, numRounds);
+        let idx = 0, score = 0;
+
+        function showRound() {
+            const r = rounds[idx];
+            area.innerHTML = `
+                <div class="mg-progress"><div class="mg-progress-fill" style="width:${(idx/rounds.length)*100}%"></div></div>
+                <div class="mg-big-display">${r.emoji}</div>
+                <p class="mg-prompt">Which letter is missing?</p>
+                <div style="font-size:3rem;font-weight:800;text-align:center;margin:10px 0;letter-spacing:10px;color:#4F46E5">${r.display}</div>
+                <div class="mg-options" id="ml-opts"></div>
+                <div class="mg-feedback" id="ml-fb"></div>
+            `;
+            markQuestionStart();
+            const optsEl = area.querySelector("#ml-opts");
+            shuffle(r.options).forEach(opt => {
+                const btn = document.createElement("button"); btn.className = "mg-option-btn"; btn.textContent = opt;
+                btn.addEventListener("click", () => handleAns(btn, opt, r.answer)); optsEl.appendChild(btn);
+            });
+            currentHintCallback = () => { showMascot(`The word is ${r.word}. What letter is missing? Say it out loud!`, 3000); };
+        }
+
+        function handleAns(btn, chosen, correct) {
+            area.querySelectorAll(".mg-option-btn").forEach(b => b.disabled = true);
+            const fb = area.querySelector("#ml-fb"); const isCorrect = chosen === correct;
+            recordAnswer("missingLetters", isCorrect);
+            if (isCorrect) { btn.classList.add("correct"); fb.textContent = `✅ ${rounds[idx].word}! Great spelling!`; fb.className = "mg-feedback good"; score++; addStreak(); addPoints("missingLetters", true); playCorrect(); owlReactCorrect(); }
+            else { btn.classList.add("wrong"); area.querySelectorAll(".mg-option-btn").forEach(b => { if(b.textContent===correct) b.classList.add("correct"); }); fb.textContent = `❌ The missing letter is ${correct}!`; fb.className = "mg-feedback bad"; resetStreak(); playWrong(); owlReactWrong(); }
+            setTimeout(() => { idx++; if (idx < rounds.length) showRound(); else finishGame_generic("missingLetters", score, rounds.length, diff, area, gameMissingLetters); }, 1200);
+        }
+        showRound();
+    }
+
+    /* ================================================================
+       27. ALPHABET ORDER – Tap letters in ABC order
+       ================================================================ */
+    function gameAlphabetOrder(area) {
+        const diff = getDifficulty("alphabetOrder");
+        const count = diff === "hard" ? 8 : diff === "medium" ? 6 : 5;
+        const numRounds = diff === "hard" ? 4 : diff === "medium" ? 3 : 3;
+        let idx = 0, score = 0;
+        const alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+        const rounds = [];
+        for (let i = 0; i < numRounds; i++) {
+            const start = Math.floor(Math.random() * (26 - count));
+            const letters = [];
+            for (let j = 0; j < count; j++) letters.push(alphabet[start + j]);
+            rounds.push({ sorted: [...letters], scrambled: shuffle([...letters]) });
+        }
+
+        function showRound() {
+            const r = rounds[idx];
+            let playerOrder = [];
+            area.innerHTML = `
+                <div class="mg-progress"><div class="mg-progress-fill" style="width:${(idx/rounds.length)*100}%"></div></div>
+                <p class="mg-prompt">Tap the letters in ABC order!</p>
+                <div id="ao-placed" style="display:flex;gap:8px;justify-content:center;margin:15px 0;min-height:55px;flex-wrap:wrap"></div>
+                <div id="ao-letters" style="display:flex;gap:10px;justify-content:center;margin:15px 0;flex-wrap:wrap"></div>
+                <div class="mg-feedback" id="ao-fb"></div>
+            `;
+            markQuestionStart();
+            const lettersEl = area.querySelector("#ao-letters");
+            const placedEl = area.querySelector("#ao-placed");
+
+            r.scrambled.forEach(letter => {
+                const btn = document.createElement("button"); btn.className = "mg-option-btn"; btn.textContent = letter; btn.style.fontSize = "1.8rem";
+                btn.addEventListener("click", () => {
+                    if (btn.disabled) return;
+                    playClick();
+                    const expected = r.sorted[playerOrder.length];
+                    if (letter === expected) {
+                        btn.disabled = true; btn.style.opacity = "0.3"; playerOrder.push(letter);
+                        const placed = document.createElement("div");
+                        placed.style.cssText = "background:#D1FAE5;border:2px solid #34D399;border-radius:12px;padding:10px 16px;font-size:1.5rem;font-weight:700";
+                        placed.textContent = letter; placedEl.appendChild(placed); playCorrect();
+                        if (playerOrder.length === r.sorted.length) {
+                            const fb = area.querySelector("#ao-fb");
+                            fb.textContent = "✅ Perfect ABC order!"; fb.className = "mg-feedback good";
+                            score++; addStreak(); recordAnswer("alphabetOrder", true); addPoints("alphabetOrder", true); owlReactCorrect();
+                            setTimeout(() => { idx++; if (idx < rounds.length) showRound(); else finishGame_generic("alphabetOrder", score, rounds.length, diff, area, gameAlphabetOrder); }, 1200);
+                        }
+                    } else {
+                        const fb = area.querySelector("#ao-fb");
+                        fb.textContent = "❌ Not that one! Find the next letter in order."; fb.className = "mg-feedback bad"; playWrong();
+                        setTimeout(() => { fb.textContent = ""; fb.className = "mg-feedback"; }, 1000);
+                    }
+                });
+                lettersEl.appendChild(btn);
+            });
+
+            currentHintCallback = () => {
+                const next = r.sorted[playerOrder.length];
+                showMascot(`The next letter is "${next}"! 🔤`, 3000);
+            };
+        }
+        showRound();
+    }
+
+    /* ================================================================
+       28. LETTER SOUNDS – Match letters to their phonetic sounds
+       ================================================================ */
+    function gameLetterSounds(area) {
+        const diff = getDifficulty("letterSounds");
+        const allItems = [
+            { letter: "A", sound: "'ah' like in Apple 🍎", answer: "A", options: ["A","E","O","U"] },
+            { letter: "B", sound: "'buh' like in Ball ⚽", answer: "B", options: ["B","D","P","T"] },
+            { letter: "C", sound: "'kuh' like in Cat 🐱", answer: "C", options: ["C","K","S","G"] },
+            { letter: "D", sound: "'duh' like in Dog 🐕", answer: "D", options: ["D","B","T","G"] },
+            { letter: "F", sound: "'fff' like in Fish 🐟", answer: "F", options: ["F","V","S","P"] },
+            { letter: "G", sound: "'guh' like in Goat 🐐", answer: "G", options: ["G","J","D","K"] },
+            { letter: "H", sound: "'huh' like in Hat 🎩", answer: "H", options: ["H","J","G","K"] },
+            { letter: "L", sound: "'lll' like in Lion 🦁", answer: "L", options: ["L","R","N","M"] },
+            { letter: "M", sound: "'mmm' like in Moon 🌙", answer: "M", options: ["M","N","W","B"] },
+            { letter: "N", sound: "'nnn' like in Nest 🪺", answer: "N", options: ["N","M","L","D"] },
+            { letter: "P", sound: "'puh' like in Pig 🐷", answer: "P", options: ["P","B","T","D"] },
+            { letter: "R", sound: "'rrr' like in Rainbow 🌈", answer: "R", options: ["R","L","W","N"] },
+            { letter: "S", sound: "'sss' like in Sun ☀️", answer: "S", options: ["S","Z","C","F"] },
+            { letter: "T", sound: "'tuh' like in Tiger 🐯", answer: "T", options: ["T","D","P","K"] },
+        ];
+        const numRounds = diff === "hard" ? 8 : diff === "medium" ? 6 : 5;
+        const rounds = shuffle(allItems).slice(0, numRounds);
+        let idx = 0, score = 0;
+
+        function showRound() {
+            const r = rounds[idx];
+            area.innerHTML = `
+                <div class="mg-progress"><div class="mg-progress-fill" style="width:${(idx/rounds.length)*100}%"></div></div>
+                <p class="mg-prompt">Which letter makes this sound?</p>
+                <div class="mg-big-display" style="font-size:2.5rem">🔊 ${r.sound}</div>
+                <div class="mg-options" id="ls-opts"></div>
+                <div class="mg-feedback" id="ls-fb"></div>
+            `;
+            markQuestionStart();
+            const optsEl = area.querySelector("#ls-opts");
+            shuffle(r.options).forEach(opt => {
+                const btn = document.createElement("button"); btn.className = "mg-option-btn"; btn.style.fontSize = "2rem"; btn.textContent = opt;
+                btn.addEventListener("click", () => handleAns(btn, opt, r.answer)); optsEl.appendChild(btn);
+            });
+            currentHintCallback = () => { optsEl.querySelectorAll(".mg-option-btn").forEach(b => { if(b.textContent===r.answer) b.classList.add("hint-glow"); }); showMascot(pickRandom(mascotTips.letterSounds), 3000); };
+        }
+
+        function handleAns(btn, chosen, correct) {
+            area.querySelectorAll(".mg-option-btn").forEach(b => b.disabled = true);
+            const fb = area.querySelector("#ls-fb"); const isCorrect = chosen === correct;
+            recordAnswer("letterSounds", isCorrect);
+            if (isCorrect) { btn.classList.add("correct"); fb.textContent = `✅ ${correct} makes that sound!`; fb.className = "mg-feedback good"; score++; addStreak(); addPoints("letterSounds", true); playCorrect(); owlReactCorrect(); }
+            else { btn.classList.add("wrong"); area.querySelectorAll(".mg-option-btn").forEach(b => { if(b.textContent===correct) b.classList.add("correct"); }); fb.textContent = `❌ It's the letter ${correct}!`; fb.className = "mg-feedback bad"; resetStreak(); playWrong(); owlReactWrong(); }
+            setTimeout(() => { idx++; if (idx < rounds.length) showRound(); else finishGame_generic("letterSounds", score, rounds.length, diff, area, gameLetterSounds); }, 1200);
+        }
+        showRound();
+    }
+
+    /* ================================================================
+       GENERIC FINISH HELPER (used by new games)
+       ================================================================ */
+    function finishGame_generic(zone, score, total, diff, area, retryFn) {
+        finishGame(zone, score, total);
+        const threshold = diff === "hard" ? Math.ceil(total * 0.85) : diff === "medium" ? Math.ceil(total * 0.8) : Math.ceil(total * 0.75);
+        if (score >= threshold) earnStar(zone);
+        else {
+            const meta = ZONE_META[zone] || { icon: "🎮", name: zone };
+            area.innerHTML = `
+                <div class="mg-big-display">${meta.icon}</div>
+                <p class="mg-prompt">You got ${score}/${total}. Need ${threshold} for a star!</p>
+                <button class="mg-next-btn" id="retry-generic">Try Again 🔄</button>
+            `;
+            area.querySelector("#retry-generic").addEventListener("click", () => { playClick(); retryFn(area); });
         }
     }
 
